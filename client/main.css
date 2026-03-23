@@ -1,0 +1,29 @@
+html {
+	background-color: rgb(4, 0, 15);
+}
+
+body {
+	display: flex;
+	flex-direction: row;
+	font-family: Tahoma, Verdana, sans-serif;
+	color: white;
+}
+
+aside {
+	min-width: 200px;
+	border-right: solid 1px white;
+}
+
+#menu {
+	list-style: none;
+	color: white;
+}
+
+#menu li {
+	border-bottom: solid 1px white;
+	padding: 4px;
+}
+
+main {
+	flex-grow: 1;
+}
