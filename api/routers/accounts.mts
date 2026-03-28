@@ -1,0 +1,23 @@
+import Express from 'express';
+import * as Models from '##/models.mts';
+import { renderView } from '##/router.mts';
+
+export default function getRouter() {
+	const router = Express.Router()
+	.post('/', (req, res) => {
+		switch (req.body.method) {
+		case 'delete':
+			Models.Account.remove(req.body.id)
+			break;
+		case 'add':
+			Models.Account.add(req.body.name)
+			break;
+		}
+
+		res.redirect('/accounts');
+	})
+	.get('/', (req, res) => {
+		renderView(req, res, 'accounts');
+	});
+	return router;
+}

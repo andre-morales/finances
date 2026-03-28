@@ -20,6 +20,8 @@
 <h2>Adicionar novo meio</h2>
 <form action="/payment_methods" method="POST">
 	<input name="name" placeholder="Nome..." />
+	<input name="statement_day" placeholder="Dia de fechamento..." />
+	<input name="due_day" placeholder="Dia de vencimento..." />
 	<input type="submit" name="post" value="Confirmar" />
 	<input type="hidden" name="method" value="add" />
 </form>

@@ -1,6 +1,7 @@
 import Express from 'express';
-import * as Database from './database.mts';
 import * as Models from './models.mts';
+import Account from './routers/accounts.mts';
+import PaymentMethod from './routers/payment_methods.mts';
 
 export function getRouter(): Express.Router {
 	const router = Express.Router();
@@ -8,33 +9,11 @@ export function getRouter(): Express.Router {
 		renderView(req, res, 'home');
 	});
 
-	const accountsRouter = Express.Router()
-	.post('/', (req, res) => {
-		switch (req.body.method) {
-		case 'delete':
-			Models.Account.remove(req.body.id)
-			break;
-		case 'add':
-			Models.Account.add(req.body.name)
-			break;
-		}
-
-		res.redirect('/accounts');
-	})
-	.get('/', (req, res) => {
-		renderView(req, res, 'accounts');
-	});
-	router.use('/accounts', accountsRouter);
-
-	const paymentMethodsRouter = Express.Router();
-	paymentMethodsRouter.get('/', (req, res) => {
-		renderView(req, res, 'payment_methods');
-	});
-	router.use('/payment_methods', paymentMethodsRouter);
-
+	router.use('/accounts', Account());
+	router.use('/payment_methods', PaymentMethod());
 	return router;
 }
 
-function renderView(req: Express.Request, res: Express.Response, view: string) {
+export function renderView(req: Express.Request, res: Express.Response, view: string) {
 	res.render('body', { Models, view });
 }
