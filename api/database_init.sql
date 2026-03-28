@@ -5,4 +5,11 @@ CREATE TABLE Account (
 	name TEXT
 );
 
+CREATE TABLE PaymentMethod (
+	id INTEGER PRIMARY KEY,
+	name TEXT,
+	statement_day INTEGER,
+	due_day INTEGER
+)
+
 COMMIT TRANSACTION;

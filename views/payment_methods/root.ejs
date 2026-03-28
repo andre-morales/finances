@@ -1,0 +1,41 @@
+<% const methods = Models.PaymentMethod.listAll(); %> 
+
+<h1>Meios de Pagamento</h1>
+<table>
+	<thead>
+		<tr>
+			<td>ID</td>
+			<td>Nome</td>
+			<td>Fechamento</td>
+			<td>Vencimento</td>
+		</tr>
+	</thead>
+	<tbody>
+		<% for(const item of methods) { %>
+			<% paymentMethod(item) %>
+		<% } %>
+	</tbody>
+</table>
+
+<h2>Adicionar novo meio</h2>
+<form action="/payment_methods" method="POST">
+	<input name="name" placeholder="Nome..." />
+	<input type="submit" name="post" value="Confirmar" />
+	<input type="hidden" name="method" value="add" />
+</form>
+
+<% function paymentMethod({id, name, statement_day, due_day}) {%>
+	<tr>
+		<td><%= id %></td>
+		<td><%= name %></td>
+		<td><%= statement_day %></td>
+		<td><%= due_day %></td>
+		<td>
+			<form action="/payment_methods" method="POST">
+				<input type="submit" name="delete" value="X" />
+				<input type="hidden" name="method" value="delete" />
+				<input type="hidden" name="id" value="<%= id %>" />
+			</form>
+		</td>
+	</tr>
+<% } %>
