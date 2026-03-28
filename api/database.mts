@@ -32,6 +32,16 @@ async function doesDatabaseExist() {
 	}
 }
 
+export function addAccount(name: string) {
+	const statement = db.prepare("INSERT INTO Account (name) VALUES (?)")
+	statement.run(name);
+}
+
+export function removeAccount(id: string) {
+	const statement = db.prepare("DELETE FROM Account WHERE id = ?")
+	statement.run(id);
+}
+
 export function listAllAccounts() {
 	const statement = db.prepare("SELECT * FROM Account");
 	const results = statement.all();

@@ -7,9 +7,23 @@ export function getRouter(): Express.Router {
 		renderView(req, res, 'home');
 	});
 
-	router.get('/accounts', (req, res) => {
+	const accountsRouter = Express.Router()
+	.post('/', (req, res) => {
+		switch (req.body.method) {
+		case 'delete':
+			Database.removeAccount(req.body.id)
+			break;
+		case 'add':
+			Database.addAccount(req.body.name)
+			break;
+		}
+
+		res.redirect('/accounts');
+	})
+	.get('/', (req, res) => {
 		renderView(req, res, 'accounts');
 	});
+	router.use('/accounts', accountsRouter);
 
 	return router;
 }

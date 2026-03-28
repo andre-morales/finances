@@ -12,7 +12,8 @@ async function main() {
 function initExpress() {
 	app = Express();
 	app.set('view engine', 'ejs');
-	
+
+	app.use(Express.urlencoded());
 	app.use(Express.static('client'));
 	app.use(mainRouter());
 

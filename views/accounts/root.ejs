@@ -15,9 +15,23 @@
 	</tbody>
 </table>
 
+<h2>Adicionar nova conta</h2>
+<form action="/accounts" method="POST">
+	<input name="name" placeholder="Nome..." />
+	<input type="submit" name="post" value="Confirmar" />
+	<input type="hidden" name="method" value="add" />
+</form>
+
 <% function account({id, name}) {%>
 	<tr>
 		<td><%= id %></td>
 		<td><%= name %></td>
+		<td>
+			<form action="/accounts" method="POST">
+				<input type="submit" name="delete" value="X" />
+				<input type="hidden" name="method" value="delete" />
+				<input type="hidden" name="id" value="<%= id %>" />
+			</form>
+		</td>
 	</tr>
 <% } %>
