@@ -1,7 +1,8 @@
 import Express from 'express';
 import * as Models from './models.mts';
-import Account from './routers/accounts.mts';
-import PaymentMethod from './routers/payment_methods.mts';
+import Accounts from './routers/accounts.mts';
+import Categories from './routers/categories.mts';
+import PaymentMethods from './routers/payment_methods.mts';
 
 export function getRouter(): Express.Router {
 	const router = Express.Router();
@@ -9,8 +10,9 @@ export function getRouter(): Express.Router {
 		renderView(req, res, 'home');
 	});
 
-	router.use('/accounts', Account());
-	router.use('/payment_methods', PaymentMethod());
+	router.use('/accounts', Accounts());
+	router.use('/categories', Categories());
+	router.use('/payment_methods', PaymentMethods());
 	return router;
 }
 

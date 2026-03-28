@@ -5,6 +5,11 @@ CREATE TABLE Account (
 	name TEXT
 );
 
+CREATE TABLE Category (
+	id INTEGER PRIMARY KEY,
+	name TEXT
+);
+
 CREATE TABLE PaymentMethod (
 	id INTEGER PRIMARY KEY,
 	name TEXT,
