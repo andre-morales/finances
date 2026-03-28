@@ -6,8 +6,12 @@ function main() {
 	app = express();
 
 	app.use(express.static('client'));
+	app.set('view engine', 'ejs');
 	app.get('/', (req, res) => {
-		res.sendFile('main.html', { root: 'client' });
+		res.render('main');
+	});
+	app.get('/view/:id', (req, res) => {
+		res.render(req.params.id);
 	});
 
 	app.listen(3000, () => {
