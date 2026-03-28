@@ -1,8 +1,14 @@
 import express from 'express';
+import * as Database from './database.mts';
 
 let app: express.Application;
 
-function main() {
+async function main() {
+	await Database.init();
+	initExpress();
+}
+
+function initExpress() {
 	app = express();
 
 	app.use(express.static('client'));
