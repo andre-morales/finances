@@ -1,0 +1,23 @@
+<% const accounts = Database.listAllAccounts(); %> 
+
+<h1>Contas</h1>
+<table>
+	<thead>
+		<tr>
+			<td>ID</td>
+			<td>Nome</td>
+		</tr>
+	</thead>
+	<tbody>
+		<% for(const item of accounts) { %>
+			<% account(item) %>
+		<% } %>
+	</tbody>
+</table>
+
+<% function account({id, name}) {%>
+	<tr>
+		<td><%= id %></td>
+		<td><%= name %></td>
+	</tr>
+<% } %>

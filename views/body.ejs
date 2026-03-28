@@ -7,13 +7,14 @@
 	<body>
 		<aside>
 			<ul id="menu">
-				<li onclick="goTransactions()">Movimentações</li>
-				<li onclick="goPayMethods()">Meios de Pgto.</li>
-				<li onclick="goAccounts()">Contas</li>
+				<li><a href='/'>Home</a></li>
+				<li>Movimentações</li>
+				<li>Meios de Pgto.</li>
+				<li><a href="/accounts">Contas</a></li>
 			</ul>
 		</aside>
 		<main id="main">
-
+			<%- include(`./${view}/root`) %>
 		</main>
 	</body>
 </html>

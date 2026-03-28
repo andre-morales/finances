@@ -6,14 +6,15 @@ const DB_PATH = 'data/finances.db';
 let db: Sql.DatabaseSync;
 
 export async function init() {
+
 	log("Opening database...");
+
 	db = new Sql.DatabaseSync(DB_PATH, {open: false});
 	const exists = await doesDatabaseExist();
 	db.open();
 	if (!exists) {
 		await initializeDb();
 	}
-	db.close();
 }
 
 async function initializeDb() {
@@ -29,6 +30,12 @@ async function doesDatabaseExist() {
 	} catch {
 		return false;
 	}
+}
+
+export function listAllAccounts() {
+	const statement = db.prepare("SELECT * FROM Account");
+	const results = statement.all();
+	return results;
 }
 
 function log(...args: any[]) {
