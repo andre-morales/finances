@@ -1,0 +1,16 @@
+html {
+	background-color: rgb(40, 40, 34);
+}
+
+body {
+	display: flex;
+	flex-direction: row;
+	margin: 0;
+	font-family: Tahoma, Verdana, sans-serif;
+	color: rgb(215, 215, 215);
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+}

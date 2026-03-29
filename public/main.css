@@ -1,15 +1,4 @@
-html {
-	background-color: rgb(40, 40, 34);
-}
-
-body {
-	display: flex;
-	flex-direction: row;
-	font-family: Tahoma, Verdana, sans-serif;
-	color: rgb(215, 215, 215);
-	margin: 0;
-}
-
+/* Side menu */
 aside {
 	min-width: 200px;
 	border-right: solid 1px rgba(200, 200, 200);
@@ -33,6 +22,7 @@ aside {
 	background-color: rgb(60, 62, 54);
 }
 
+/* Links */
 a:not(.Disabled) {
 	color: rgb(55, 140, 230);
 	text-decoration: none;
@@ -48,6 +38,7 @@ a:not(.Disabled):hover {
 	color: rgb(40, 125, 220);
 }
 
+/* Main page controls */
 main {
 	padding-left: 1rem;
 	flex-grow: 1;
@@ -98,6 +89,7 @@ input[type="number"]::placeholder {
 	color: #DDD;
 }
 
+/* Context Menu controls */
 .ContextMenu {
 	position: relative;
 }
@@ -125,8 +117,6 @@ input[type="number"]::placeholder {
 	left: 0;
 	list-style: none;
 	background-color: rgb(30, 30, 28);
-	margin: 0;
-	padding: 0;
 }
 
 .ContextMenuList li {
