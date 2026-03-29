@@ -6,25 +6,23 @@ class Categories {
 
 		$nameCell.empty().append(`<input type="text" name="name" value="${value}" />`);
 
-		$('.CategoriesContainer a.Disabled').removeClass('Disabled');
+		$('.CategoriesTableOptions a.Disabled').removeClass('Disabled');
 	}
 
 	static discardEdits(source: HTMLElement) {
 		const $link = $(source);
-		if ($link.hasClass('Disabled')) return;
-
 		const $page = $link.parents('.CategoriesPage');
 		const $rows = $page.find('.CategoriesTable tbody tr');
 		for (const item of $rows.get()) {
 			const $nameCell = $(item).find('td').eq(1);
 			$nameCell.empty().text(item.dataset.name ?? '');
 		}
+
+		$('.CategoriesTableOptions a').addClass('Disabled');
 	}
 
 	static async saveEdits(source: HTMLElement) {
 		const $link = $(source);
-		if ($link.hasClass('Disabled')) return;
-
 		const $page = $link.parents('.CategoriesPage');
 		const $rows = $page.find('.CategoriesTable tbody tr');
 		const promises = $rows.get().map((item) => {
