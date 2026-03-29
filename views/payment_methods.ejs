@@ -4,10 +4,11 @@
 <table>
 	<thead>
 		<tr>
-			<td>ID</td>
-			<td>Nome</td>
-			<td>Fechamento</td>
-			<td>Vencimento</td>
+			<th>ID</th>
+			<th>Nome</th>
+			<th>Fechamento</th>
+			<th>Vencimento</th>
+			<th></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -19,10 +20,10 @@
 
 <h2>Adicionar novo meio</h2>
 <form action="/payment_methods" method="POST">
-	<input name="name" placeholder="Nome..." />
-	<input name="statement_day" placeholder="Dia de fechamento..." />
-	<input name="due_day" placeholder="Dia de vencimento..." />
-	<input type="submit" name="post" value="Confirmar" />
+	<input type="text" name="name" placeholder="Nome..." />
+	<input type="number" name="statement_day" placeholder="Dia de fechamento..." min=1 max=31 />
+	<input type="number" name="due_day" placeholder="Dia de vencimento..." min=1 max=31 />
+	<button type="submit">Confirmar</button>
 	<input type="hidden" name="method" value="add" />
 </form>
 
@@ -34,7 +35,7 @@
 		<td><%= due_day %></td>
 		<td>
 			<form action="/payment_methods" method="POST">
-				<input type="submit" name="delete" value="X" />
+				<button type="submit">Remover</button>
 				<input type="hidden" name="method" value="delete" />
 				<input type="hidden" name="id" value="<%= id %>" />
 			</form>

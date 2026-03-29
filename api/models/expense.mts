@@ -20,6 +20,7 @@ export function listAll() {
 	return db.prepare(`
 		SELECT
 			Expense.id,
+			Expense.name,
 			Expense.date,
 			Category.name as categoryName,
 			Account.name AS accountName,
