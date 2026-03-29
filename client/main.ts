@@ -29,4 +29,12 @@ function init() {
 	MenuButton.init();
 }
 
+function editCategory(source: HTMLElement) {
+	const $categoryItem = $(source).parents('.CategoryItem');
+	const $nameCell = $categoryItem.find('td:nth-child(2)');
+	const value = $nameCell.text();
+
+	$nameCell.empty().append(`<input type="text" name="name" value="${value}" />`);
+}
+
 init();

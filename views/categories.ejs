@@ -1,20 +1,26 @@
 <% const categories = Models.Category.listAll(); %> 
 
 <h1>Categorias</h1>
-<table>
-	<thead>
-		<tr>
-			<th>ID</th>
-			<th>Nome</th>
-			<th></th>
-		</tr>
-	</thead>
-	<tbody>
-		<% for(const item of categories) { %>
-			<% category(item) %>
-		<% } %>
-	</tbody>
-</table>
+<div class="CategoriesContainer">
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Nome</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			<% for(const item of categories) { %>
+				<% category(item) %>
+			<% } %>
+		</tbody>
+	</table>
+	<div>
+		<a class="Disabled">Descartar</a>
+		<a class="Disabled">Salvar</a>
+	</div>
+</div>
 
 <h2>Adicionar nova categoria</h2>
 <form action="/categories" method="POST">
@@ -24,13 +30,17 @@
 </form>
 
 <% function category({id, name}) {%>
-	<tr>
+	<tr class="CategoryItem">
 		<td><%= id %></td>
 		<td><%= name %></td>
 		<td>
 			<div class="ContextMenu">
 				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
 				<ul class="ContextMenuList">
+					<li onclick="editCategory(this)">
+						Editar
+					</li>
+					<hr/>
 					<li class="ContextMenuActionItem">
 						<form action="/categories" method="POST">
 							<button type="submit">Remover</button>

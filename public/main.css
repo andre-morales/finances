@@ -25,12 +25,27 @@ aside {
 	padding: 0.5rem 0.25rem;
 	border-bottom: solid 1px rgba(200, 200, 200);
 	color: rgb(204, 204, 204);
-	text-decoration: none;
 }
 
-a:hover {
+#menu a:hover {
+	text-decoration: none;
 	color: rgba(240, 240, 240);
 	background-color: rgb(60, 62, 54);
+}
+
+a:not(.Disabled) {
+	color: rgb(55, 140, 230);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+a.Disabled {
+	color: gray;
+}
+
+a:not(.Disabled):hover {
+	text-decoration: underline;
+	color: rgb(40, 125, 220);
 }
 
 main {
@@ -89,6 +104,12 @@ input[type="number"]::placeholder {
 
 .ContextMenuList .ContextMenuActionItem {
 	padding: 0;
+}
+
+.ContextMenu hr {
+	border: none;
+	border-bottom: solid 1px #666;
+	margin: 0.125rem 0.125rem;
 }
 
 .ContextMenuActionItem button {
