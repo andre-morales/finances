@@ -1,0 +1,29 @@
+import Express from 'express';
+import * as Models from '##/models.mts';
+import { renderView } from '##/router.mts';
+
+export default function getRouter() {
+	const router = Express.Router()
+	.post('/', (req, res) => {
+		switch (req.body.method) {
+		case 'delete':
+			Models.Expense.remove(req.body.id)
+			break;
+		case 'add':
+			const {name, date, category, paymentMethod, account} = req.body;
+			if (!name || !date) {
+				res.status(400).end();
+				return;
+			}
+
+			Models.Expense.add(name, new Date(date), category, paymentMethod, account);
+			break;
+		}
+
+		res.redirect('/expenses');
+	})
+	.get('/', (req, res) => {
+		renderView(req, res, 'expenses');
+	});
+	return router;
+}

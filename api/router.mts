@@ -2,6 +2,7 @@ import Express from 'express';
 import * as Models from './models.mts';
 import Accounts from './routers/accounts.mts';
 import Categories from './routers/categories.mts';
+import Expenses from './routers/expenses.mts';
 import PaymentMethods from './routers/payment_methods.mts';
 
 export function getRouter(): Express.Router {
@@ -12,6 +13,7 @@ export function getRouter(): Express.Router {
 
 	router.use('/accounts', Accounts());
 	router.use('/categories', Categories());
+	router.use('/expenses', Expenses());
 	router.use('/payment_methods', PaymentMethods());
 	return router;
 }

@@ -1,0 +1,69 @@
+<%
+	const expenses = Models.Expense.listAll();
+	const paymentMethods = Models.PaymentMethod.listAll();
+	const categories = Models.Category.listAll();
+	const accounts = Models.Account.listAll();
+%>
+
+<h1>Gastos</h1>
+<table>
+	<thead>
+		<tr>
+			<td>ID</td>
+			<td>Nome</td>
+			<td>Dia</td>
+			<td>Categoria</td>
+			<td>Meio de Pgto.</td>
+			<td>Conta</td>
+		</tr>
+	</thead>
+	<tbody>
+		<% for(const item of expenses) { %>
+			<% expense(item) %>
+		<% } %>
+	</tbody>
+</table>
+
+<h2>Adicionar novo gasto</h2>
+<form action="/expenses" method="POST">
+	<input name="name" placeholder="Nome..." />
+	<input type="date" name="date" placeholder="Dia..." />
+	<select name="category">
+		<option value="">(Nenhuma)</option>
+		<% for(const cat of categories) { %>
+			<option value=<%= cat.id %>> <%= cat.name %></option>
+		<% } %>
+	</select>
+	<select name="paymentMethod">
+		<option value="">(Nenhum)</option>
+		<% for(const pm of paymentMethods) { %>
+			<option value=<%= pm.id %>> <%= pm.name %></option>
+		<% } %>
+	</select>
+	<select name="account">
+		<option value="">(Nenhuma)</option>
+		<% for(const acc of accounts) { %>
+			<option value=<%= acc.id %>> <%= acc.name %></option>
+		<% } %>
+	</select>
+	<button type="submit" name="post">Confirmar</button>
+	<input type="hidden" name="method" value="add" />
+</form>
+
+<% function expense({id, name, date, categoryName, paymentMethodName, accountName}) {%>
+	<tr>
+		<td><%= id %></td>
+		<td><%= name %></td>
+		<td><%= date %></td>
+		<td><%= categoryName ?? '-' %></td>
+		<td><%= paymentMethodName ?? '-' %></td>
+		<td><%= accountName ?? '-' %></td>
+		<td>
+			<form action="/expenses" method="POST">
+				<input type="submit" name="delete" value="X" />
+				<input type="hidden" name="method" value="delete" />
+				<input type="hidden" name="id" value="<%= id %>" />
+			</form>
+		</td>
+	</tr>
+<% } %>
