@@ -6,7 +6,6 @@ const DB_PATH = 'data/finances.db';
 export let db: Sql.DatabaseSync;
 
 export async function init() {
-
 	log("Opening database...");
 
 	db = new Sql.DatabaseSync(DB_PATH, {open: false});
@@ -30,6 +29,27 @@ async function doesDatabaseExist() {
 	} catch {
 		return false;
 	}
+}
+
+export function updateSet(map: object) {
+	let setString = '';
+	const values = [];
+	const entries = Object.entries(map);
+	for (let i = 0; i < entries.length; i++) {
+		const [key, value] = entries[i];
+		if (value === undefined) continue;
+		if (value === '') continue;
+
+		if (values.length > 0) {
+			setString += ', ';
+		}
+		setString += `${key} = ?`;
+		values.push(value);
+	}
+
+	if (values.length == 0) return false;
+
+	return { setString, values };
 }
 
 function log(...args: any[]) {

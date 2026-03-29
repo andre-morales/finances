@@ -13,8 +13,11 @@ export default function getRouter() {
 			Models.Category.add(req.body.name)
 			break;
 		}
-
 		res.redirect('/categories');
+	})
+	.patch('/', (req, res) => {
+		Models.Category.patch(req.body.id, req.body.name);
+		res.status(200).end();
 	})
 	.get('/', (req, res) => {
 		renderView(req, res, 'categories');

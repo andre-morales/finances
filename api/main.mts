@@ -14,6 +14,7 @@ function initExpress() {
 	app.set('view engine', 'ejs');
 
 	app.use(Express.urlencoded());
+	app.use(Express.json());
 	app.use('/res', Express.static('public'));
 	app.use(mainRouter());
 

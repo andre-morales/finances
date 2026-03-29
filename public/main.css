@@ -40,7 +40,7 @@ a:not(.Disabled):hover {
 
 /* Main page controls */
 main {
-	padding-left: 1rem;
+	padding: 0 1rem;
 	flex-grow: 1;
 }
 
@@ -113,6 +113,7 @@ input[type="number"]::placeholder {
 .ContextMenuList {
 	display: none;
 	position: absolute;
+	z-index: 1;
 	top: 100%;
 	left: 0;
 	list-style: none;

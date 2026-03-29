@@ -1,36 +1,39 @@
 <% const categories = Models.Category.listAll(); %> 
 
-<h1>Categorias</h1>
-<div class="CategoriesContainer">
-	<table>
-		<thead>
-			<tr>
-				<th>ID</th>
-				<th>Nome</th>
-				<th></th>
-			</tr>
-		</thead>
-		<tbody>
-			<% for(const item of categories) { %>
-				<% category(item) %>
-			<% } %>
-		</tbody>
-	</table>
-	<div>
-		<a class="Disabled">Descartar</a>
-		<a class="Disabled">Salvar</a>
+<link rel="stylesheet" href="/res/categories.css" />
+<div class="CategoriesPage">
+	<h1>Categorias</h1>
+	<div class="CategoriesContainer">
+		<table class="CategoriesTable">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Nome</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				<% for(const item of categories) { %>
+					<% category(item) %>
+				<% } %>
+			</tbody>
+		</table>
+		<div class="CategoriesTableOptions">
+			<a class="Disabled" onclick="discardEditCategories(this)">Descartar</a>
+			<a class="RightOption Disabled" onclick="saveCategories(this);">Salvar</a>
+		</div>
 	</div>
+
+	<h2>Adicionar nova categoria</h2>
+	<form action="/categories" method="POST">
+		<input type="text" name="name" placeholder="Nome..." />
+		<button type="submit">Confirmar</button>
+		<input type="hidden" name="method" value="add" />
+	</form>
 </div>
 
-<h2>Adicionar nova categoria</h2>
-<form action="/categories" method="POST">
-	<input type="text" name="name" placeholder="Nome..." />
-	<button type="submit">Confirmar</button>
-	<input type="hidden" name="method" value="add" />
-</form>
-
 <% function category({id, name}) {%>
-	<tr class="CategoryItem">
+	<tr class="CategoryItem" data-id="<%= id %>" data-name="<%= name %>">
 		<td><%= id %></td>
 		<td><%= name %></td>
 		<td>

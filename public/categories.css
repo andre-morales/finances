@@ -1,0 +1,26 @@
+.CategoriesContainer {
+	display: inline-block;
+	min-width: 30rem;
+}
+
+.CategoriesTable {
+	width: 100%;
+}
+
+.CategoriesTable th:nth-child(1),
+.CategoriesTable th:nth-child(3) {
+	width: 0;
+}
+
+.CategoriesTable input {
+	width: 100%;
+}
+
+.CategoriesTableOptions {
+	width: 100%;
+	margin-top: .5rem;
+}
+
+.CategoriesTableOptions .RightOption {
+	float: right;
+}
