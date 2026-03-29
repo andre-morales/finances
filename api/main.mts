@@ -14,7 +14,7 @@ function initExpress() {
 	app.set('view engine', 'ejs');
 
 	app.use(Express.urlencoded());
-	app.use(Express.static('client'));
+	app.use('/res', Express.static('public'));
 	app.use(mainRouter());
 
 	app.listen(3000, () => {

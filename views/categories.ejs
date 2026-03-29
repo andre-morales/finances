@@ -28,11 +28,18 @@
 		<td><%= id %></td>
 		<td><%= name %></td>
 		<td>
-			<form action="/categories" method="POST">
-				<button type="submit">Remover</button>
-				<input type="hidden" name="method" value="delete" />
-				<input type="hidden" name="id" value="<%= id %>" />
-			</form>
+			<div class="ContextMenu">
+				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
+				<ul class="ContextMenuList">
+					<li class="ContextMenuActionItem">
+						<form action="/categories" method="POST">
+							<button type="submit">Remover</button>
+							<input type="hidden" name="method" value="delete" />
+							<input type="hidden" name="id" value="<%= id %>" />
+						</form>
+					</li>
+				</ul>
+			</div>
 		</td>
 	</tr>
 <% } %>
