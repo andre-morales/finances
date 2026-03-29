@@ -1,23 +1,26 @@
 {
   "name": "finances",
   "private": true,
-  "version": "1.0.0",
-  "description": "",
-  "main": "api/main.mts",
-  "keywords": [],
   "author": "andre-morales",
   "license": "ISC",
-  "packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be",
+  "type": "commonjs",
+  "main": "api/main.mts",
+  "scripts": {
+    "client:build:watch": "tsc -p client -w"
+  },
   "imports": {
     "##/*.mts": "./api/*.mts"
   },
   "dependencies": {
     "ejs": "^5.0.1",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "typescript": "^6.0.2"
   },
   "devDependencies": {
     "@types/ejs": "^3.1.5",
     "@types/express": "^5.0.6",
+    "@types/zepto": "^1.0.36",
     "ejs-lint": "^2.0.1"
-  }
+  },
+  "packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be"
 }
