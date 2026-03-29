@@ -1,6 +1,8 @@
 <% const categories = Models.Category.listAll(); %> 
 
 <link rel="stylesheet" href="/res/categories.css" />
+<script src="/res/js/categories.js"></script>
+
 <div class="CategoriesPage">
 	<h1>Categorias</h1>
 	<div class="CategoriesContainer">
@@ -19,8 +21,8 @@
 			</tbody>
 		</table>
 		<div class="CategoriesTableOptions">
-			<a class="Disabled" onclick="discardEditCategories(this)">Descartar</a>
-			<a class="RightOption Disabled" onclick="saveCategories(this);">Salvar</a>
+			<a class="Disabled" onclick="Categories.discardEdits(this)">Descartar</a>
+			<a class="RightOption Disabled" onclick="Categories.saveEdits(this);">Salvar</a>
 		</div>
 	</div>
 
@@ -40,9 +42,7 @@
 			<div class="ContextMenu">
 				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
 				<ul class="ContextMenuList">
-					<li onclick="editCategory(this)">
-						Editar
-					</li>
+					<li onclick="Categories.enableEdits(this)">Editar</li>
 					<hr/>
 					<li class="ContextMenuActionItem">
 						<form action="/categories" method="POST">
