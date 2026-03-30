@@ -1,17 +1,33 @@
 class Link extends Controller {
+	private onClickHandler?: ((this: GlobalEventHandlers, ev: PointerEvent) => any) | null;
+
 	public constructor(element: HTMLElement, key: string) {
 		super(element, key);
 	}
 
 	public mount() {
-		const onClickHandler = this.element.onclick;
-		this.element.onclick = null;
-		this.element.addEventListener('click', (ev) => {
-			if (!onClickHandler) return;
-			if (this.element.classList.contains('Disabled')) return;
+		const elem = this.$element.get(0);	
+		this.onClickHandler = elem.onclick;
+		elem.onclick = null;
 
-			onClickHandler.call(this.element, ev);
+		elem.addEventListener('click', (ev: PointerEvent) => {
+			if (this.$element.hasClass('Disabled')) return;
+
+			this.emitAction(ev);
 		});
+	}
+
+	private emitAction(event: PointerEvent) {
+		if (this.onClickHandler) {
+			const elem = this.$element.get()[0];
+			this.onClickHandler.call(elem, event);
+			return;
+		}
+
+		const firesActionName = this.$element.attr("fires-action");
+		if (!firesActionName) return;
+
+		this.emitDirectEvent(firesActionName);
 	}
 }
 

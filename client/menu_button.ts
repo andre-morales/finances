@@ -4,13 +4,13 @@ class MenuButton {
 	static init() {
 		document.addEventListener('mousedown', (ev) => {
 			if (!MenuButton.$openMenu) return;
-			if (!MenuButton.$openMenu[0].contains(ev.target as Node)) {
+			if (!MenuButton.$openMenu.get(0).contains(ev.target as Node)) {
 				MenuButton.closeMenu();
 			}
 		});
 		document.addEventListener('click', (ev) => {
 			if (!MenuButton.$openMenu) return;
-			if (!MenuButton.$openMenu.find('.ContextMenuAnchor')[0].contains(ev.target as Node)) {
+			if (!MenuButton.$openMenu.find('.ContextMenuAnchor').get(0).contains(ev.target as Node)) {
 				MenuButton.closeMenu();
 			}
 		});

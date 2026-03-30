@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/res/categories.css" />
 <script src="/res/js/categories.js"></script>
 
-<div class="CategoriesPage">
+<div controller="CategoriesPage" class="CategoriesPage">
 	<h1>Categorias</h1>
 	<div class="CategoriesContainer">
 		<table class="CategoriesTable">
@@ -15,19 +15,17 @@
 				</tr>
 			</thead>
 			<tbody>
-				<% for(const item of categories) { %>
-					<% category(item) %>
-				<% } %>
+				<% categories.forEach(category) %>
 			</tbody>
 		</table>
 		<div class="CategoriesTableOptions">
-			<a controller="Link" class="Disabled" onclick="Categories.discardEdits(this)">Descartar</a>
-			<a controller="Link" class="RightOption Disabled" onclick="Categories.saveEdits(this);">Salvar</a>
+			<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
+			<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
 		</div>
 	</div>
 
 	<h2>Adicionar nova categoria</h2>
-	<form action="/categories" method="POST">
+	<form action="#" method="POST">
 		<input type="text" name="name" placeholder="Nome..." />
 		<button type="submit">Confirmar</button>
 		<input type="hidden" name="method" value="add" />
@@ -42,10 +40,10 @@
 			<div class="ContextMenu">
 				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
 				<ul class="ContextMenuList">
-					<li onclick="Categories.enableEdits(this)">Editar</li>
+					<li onclick="CategoriesPageController.enableEdits(this)">Editar</li>
 					<hr/>
 					<li class="ContextMenuActionItem">
-						<form action="/categories" method="POST">
+						<form action="#" method="POST">
 							<button type="submit">Remover</button>
 							<input type="hidden" name="method" value="delete" />
 							<input type="hidden" name="id" value="<%= id %>" />

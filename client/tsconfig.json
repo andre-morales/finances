@@ -5,9 +5,8 @@
 		"outDir": "../public/js/",
 		"types": [
 			"zepto"
-		]
+		],
 	},
-	
 	"exclude": [
 		"node_modules"
 	],

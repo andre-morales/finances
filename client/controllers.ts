@@ -1,13 +1,30 @@
 class Controller {
 	public readonly key: string;
-	public readonly element: HTMLElement;
+	public readonly $element: $Element;
 
 	public constructor(element: HTMLElement, key: string) {
-		this.element = element;
+		this.$element = $(element);
 		this.key = key;
 	}
 
 	public mount() {}
+
+	public emitDirectEvent(handler: string) {
+		const parentElement = this.$element.parent().get(0);
+		const parentController = Controllers.getOfElement(parentElement);
+		if (!parentController) {
+			console.error(`No controller found to handle ${handler}.`);
+			return;
+		}
+
+		const fn: Function = (parentController as any)[handler];
+		if (!fn) {
+			console.error(`Parent controller`, parentController, `has no handler ${handler}`);
+			return;
+		}
+		
+		fn.call(parentController);
+	}
 }
 
 class Controllers {
@@ -15,11 +32,11 @@ class Controllers {
 	private static instances: { [key: string]: Controller } = {};
 	private static lastKey = 0;
 
-	static register(name: string, ctor: any) {
+	public static register(name: string, ctor: any) {
 		this.registry[name] = ctor;
 	}
 
-	static create(name: string, element: HTMLElement) {
+	public static create(name: string, element: HTMLElement) {
 		const ctor = this.registry[name];
 		if (!ctor) {
 			console.error(`Controller type ${name} is unknown.`);
@@ -35,7 +52,23 @@ class Controllers {
 		instance.mount();
 	}
 
-	static getInstance(key: string): Controller {
+	public static getInstance(key: string): Controller {
 		return this.instances[key];
+	}
+
+	public static getOfElement(element: HTMLElement) {
+		const $elem = $(element);
+		const selfIkey = $elem.attr('ikey');
+		if (selfIkey) {
+			return this.getInstance(selfIkey);
+		}
+
+		const $nearestController = $elem.closest('*[ikey]');
+		if ($nearestController.length == 0) return null;
+
+		const ikey = $nearestController.attr('ikey');
+		if (!ikey) return null;
+
+		return this.getInstance(ikey);
 	}
 }
