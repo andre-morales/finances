@@ -22,14 +22,14 @@
 			<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
 		</div>
 	</div>
-</div>
 
-<h2>Adicionar nova conta</h2>
-<form action="#" method="POST">
-	<input type="text" name="name" placeholder="Nome..." />
-	<button type="submit">Confirmar</button>
-	<input type="hidden" name="method" value="add" />
-</form>
+	<h2>Adicionar nova conta</h2>
+	<form action="#" method="POST">
+		<input type="text" name="name" placeholder="Nome..." />
+		<button type="submit">Confirmar</button>
+		<input type="hidden" name="method" value="add" />
+	</form>
+</div>
 
 <% function account({id, name}) {%>
 	<tr class="AccountItem" data-id="<%= id %>" data-name="<%= name %>">

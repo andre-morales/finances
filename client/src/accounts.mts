@@ -51,5 +51,5 @@ class AccountsPageController extends Controller {
 	}
 }
 
-(window as any).AccountsPageController = AccountsPageController;
+expose('AccountsPageController', AccountsPageController);
 Controllers.register('AccountsPage', AccountsPageController);

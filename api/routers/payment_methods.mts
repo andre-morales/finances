@@ -17,6 +17,11 @@ export default function getRouter() {
 
 		res.redirect('/payment_methods');
 	})
+	.patch('/', (req, res) => {
+		const {id, name, statement_day, due_day} = req.body;
+		Models.PaymentMethod.patch(id, name, statement_day, due_day);
+		res.status(200).end();
+	})
 	.get('/', (req, res) => {
 		renderView(req, res, 'payment_methods');
 	});

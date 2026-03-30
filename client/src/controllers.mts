@@ -72,6 +72,3 @@ export class Controllers {
 		return this.getInstance(ikey);
 	}
 }
-
-(window as any).Controller = Controller;
-(window as any).Controllers = Controllers;

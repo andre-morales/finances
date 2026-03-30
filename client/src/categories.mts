@@ -51,5 +51,5 @@ class CategoriesPageController extends Controller {
 	}
 }
 
-(window as any).CategoriesPageController = CategoriesPageController;
+expose('CategoriesPageController', CategoriesPageController);
 Controllers.register('CategoriesPage', CategoriesPageController);
