@@ -1,0 +1,26 @@
+.AccountsContainer {
+	display: inline-block;
+	min-width: 30rem;
+}
+
+.AccountsTable {
+	width: 100%;
+}
+
+.AccountsTable th:nth-child(1),
+.AccountsTable th:nth-child(3) {
+	width: 0;
+}
+
+.AccountsTable input {
+	width: 100%;
+}
+
+.AccountsTableOptions {
+	width: 100%;
+	margin-top: .5rem;
+}
+
+.AccountsTableOptions .RightOption {
+	float: right;
+}

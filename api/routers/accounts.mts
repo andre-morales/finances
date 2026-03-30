@@ -16,6 +16,10 @@ export default function getRouter() {
 
 		res.redirect('/accounts');
 	})
+	.patch('/', (req, res) => {
+		Models.Account.patch(req.body.id, req.body.name);
+		res.status(200).end();
+	})
 	.get('/', (req, res) => {
 		renderView(req, res, 'accounts');
 	});
