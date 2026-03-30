@@ -1,4 +1,7 @@
-class Main {
+import {MenuButton} from './menu_button.mjs';
+import {Controllers} from './controllers.mjs';
+
+export class Main {
 	static init() {
 		Main.initControllers();
 		MenuButton.init();
@@ -15,3 +18,5 @@ class Main {
 		}
 	}
 }
+
+expose('Main', Main);

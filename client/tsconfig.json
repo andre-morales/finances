@@ -3,11 +3,8 @@
 		"module": "preserve",
 		"lib": ["ESNext", "DOM"],
 		"outDir": "../public/js/",
-		"types": [
-			"zepto"
-		],
+		"rootDir": "src",
+		"types": [ "zepto" ],
 	},
-	"exclude": [
-		"node_modules"
-	],
+	"include": [ "src/*.mts", "src/*.ts" ],
 }

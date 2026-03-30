@@ -1,3 +1,5 @@
+import {Controller, Controllers} from './controllers.mjs';
+
 class Link extends Controller {
 	private onClickHandler?: ((this: GlobalEventHandlers, ev: PointerEvent) => any) | null;
 
@@ -32,3 +34,4 @@ class Link extends Controller {
 }
 
 Controllers.register('Link', Link);
+(window as any).Link = Link;

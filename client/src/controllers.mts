@@ -1,4 +1,4 @@
-class Controller {
+export class Controller {
 	public readonly key: string;
 	public readonly $element: $Element;
 
@@ -27,7 +27,7 @@ class Controller {
 	}
 }
 
-class Controllers {
+export class Controllers {
 	private static registry: { [key: string]: typeof Controller } = {};
 	private static instances: { [key: string]: Controller } = {};
 	private static lastKey = 0;
@@ -72,3 +72,6 @@ class Controllers {
 		return this.getInstance(ikey);
 	}
 }
+
+(window as any).Controller = Controller;
+(window as any).Controllers = Controllers;

@@ -1,4 +1,4 @@
-class MenuButton {
+export class MenuButton {
 	static $openMenu: $Element | null = null;
 
 	static init() {
@@ -29,3 +29,5 @@ class MenuButton {
 		$('.ContextMenuList.Visible').removeClass('Visible');
 	}
 };
+
+expose('MenuButton', MenuButton);

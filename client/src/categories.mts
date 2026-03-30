@@ -1,4 +1,6 @@
-class AccountsPageController extends Controller {
+import {Controller, Controllers} from './controllers.mjs';
+
+class CategoriesPageController extends Controller {
 	constructor(element: HTMLElement, id: string) {
 		super(element, id);
 	}
@@ -6,18 +8,18 @@ class AccountsPageController extends Controller {
 	mount() {}
 
 	public discardEdits() {
-		const $rows = this.$element.find('.AccountsTable tbody tr');
+		const $rows = this.$element.find('.CategoriesTable tbody tr');
 		for (const item of $rows.get()) {
 			const $nameCell = $(item).find('td').eq(1);
 			$nameCell.empty().text(item.dataset.name ?? '');
 		}
 
-		$('.AccountsTableOptions a').addClass('Disabled');
+		$('.CategoriesTableOptions a').addClass('Disabled');
 	}
 
 	public async saveEdits() {
 		console.log(this);
-		const $rows = this.$element.find('.AccountsTable tbody tr');
+		const $rows = this.$element.find('.CategoriesTable tbody tr');
 		const promises = $rows.get().map((item) => {
 			const $row = $(item);
 
@@ -27,7 +29,7 @@ class AccountsPageController extends Controller {
 
 			const id = $row.data('id');
 			const name = $nameCellInput.val();
-			return fetch('/accounts', {
+			return fetch('/categories', {
 				method: 'PATCH',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ id, name })
@@ -39,14 +41,15 @@ class AccountsPageController extends Controller {
 	}
 
 	static enableEdits(source: HTMLElement) {
-		const $accountItem = $(source).parents('.AccountItem');
-		const $nameCell = $accountItem.find('td:nth-child(2)');
-		const value = $accountItem.data('name');
+		const $categoryItem = $(source).parents('.CategoryItem');
+		const $nameCell = $categoryItem.find('td:nth-child(2)');
+		const value = $categoryItem.data('name');
 
 		$nameCell.empty().append(`<input type="text" name="name" value="${value}" />`);
 
-		$('.AccountsTableOptions a.Disabled').removeClass('Disabled');
+		$('.CategoriesTableOptions a.Disabled').removeClass('Disabled');
 	}
 }
 
-Controllers.register('AccountsPage', AccountsPageController);
+(window as any).CategoriesPageController = CategoriesPageController;
+Controllers.register('CategoriesPage', CategoriesPageController);
