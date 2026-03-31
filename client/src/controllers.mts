@@ -10,7 +10,24 @@ export class Controller {
 	public mount() {}
 
 	public emitDirectEvent(handler: string, event?: unknown) {
-		const parentElement = this.$element.parent().get(0);
+		let currentElement = this.$element.parent().get(0);
+		while (currentElement) {
+			const controller = Controllers.getOfElement(currentElement);
+			if (!controller) {
+				console.error(`No controller found to handle ${handler}.`)
+				return;
+			}
+
+			const fn: Function = (controller as any)[handler];
+			if (fn) {
+				fn.call(controller, event);
+				return;
+			}
+
+			currentElement = controller.$element.parent().get(0);
+		}
+
+		/*const parentElement = this.$element.parent().get(0);
 		const parentController = Controllers.getOfElement(parentElement);
 		if (!parentController) {
 			console.error(`No controller found to handle ${handler}.`);
@@ -23,7 +40,7 @@ export class Controller {
 			return;
 		}
 		
-		fn.call(parentController, event);
+		fn.call(parentController, event);*/
 	}
 }
 
@@ -32,7 +49,7 @@ export class Controllers {
 	private static instances: { [key: string]: Controller } = {};
 	private static lastKey = 0;
 
-	public static register(name: string, ctor: any) {
+	public static register(name: string, ctor: typeof Controller) {
 		this.registry[name] = ctor;
 	}
 

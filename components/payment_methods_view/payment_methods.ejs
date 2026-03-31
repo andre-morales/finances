@@ -46,8 +46,8 @@
 		<td><%= statement_day %></td>
 		<td><%= due_day %></td>
 		<td>
-			<div class="ContextMenu">
-				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
+			<div controller="ContextMenu" class="ContextMenu">
+				<button class="ContextMenuAnchor">...</button>
 				<ul class="ContextMenuList">
 					<li controller="Link" fires-action="enableEdits">Editar</li>
 					<hr/>

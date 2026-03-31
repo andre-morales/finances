@@ -1,3 +1,5 @@
+import {Controller, Controllers} from './controllers.mjs';
+
 export class MenuButton {
 	static $openMenu: $Element | null = null;
 
@@ -29,5 +31,15 @@ export class MenuButton {
 		$('.ContextMenuList.Visible').removeClass('Visible');
 	}
 };
+
+class ContextMenuController extends Controller {
+	mount() {
+		const $anchor = this.$element.find('.ContextMenuAnchor');
+		$anchor.on('click', () => {
+			MenuButton.click($anchor.get(0));
+		});
+	}
+}
+Controllers.register('ContextMenu', ContextMenuController);
 
 expose('MenuButton', MenuButton);
