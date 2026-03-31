@@ -1,41 +1,58 @@
 import './payment_methods.scss';
 
+const dataCells = {
+	1: {
+		dataName: 'name',
+		formName: 'name',
+		input: '<input type="text" />'
+	},
+	2: {
+		dataName: 'statementDay',
+		formName: 'statement_day',
+		input: '<input type="number" min=1 max=31 />'
+	},
+	3: {
+		dataName: 'dueDay',
+		formName: 'due_day',
+		input: '<input type="number" min=1 max=31 />'
+	},
+}
+
 class PaymentMethodsPageController extends Controller {
 	constructor(element: HTMLElement, id: string) {
 		super(element, id);
 	}
 
-	mount() {}
+	public enableEdits(event: PointerEvent) {
+		const $item = $(event.target).parents('.PaymentMethodItem');
 
-	public discardEdits() {
-		const $rows = this.$element.find('.PaymentMethodsTable tbody tr');
-		for (const item of $rows.get()) {
-			const $cells = $(item).find('td');
-			$cells.eq(1).empty().text(item.dataset.name ?? '');
-			$cells.eq(2).empty().text(item.dataset.statementDay ?? '');
-			$cells.eq(3).empty().text(item.dataset.dueDay ?? '');
+		for (const [idx, def] of Object.entries(dataCells)) {
+			const $cell = $item.find(`td:nth-child(${Number(idx) + 1})`);
+			const currentValue = $item.get(0).dataset[def.dataName];
+			const $formField = $(def.input).attr('name', def.formName).val(currentValue);
+			$cell.empty().append($formField);
 		}
 
-		$('.PaymentMethodsTableOptions a').addClass('Disabled');
+		$('.PaymentMethodsTableOptions a.Disabled').removeClass('Disabled');
 	}
 
 	public async saveEdits() {
-		console.log(this);
 		const $rows = this.$element.find('.PaymentMethodsTable tbody tr');
 		const promises = $rows.get().map((item) => {
 			const $row = $(item);
-
 			const $cells = $row.find('td');
 
 			const id = $row.data('id');
-			const name = $cells.eq(1).find('input').val();
-			const statement_day = $cells.eq(2).find('input').val();
-			const due_day = $cells.eq(3).find('input').val();
+			const values = {};
+			for (const [idx, def] of Object.entries(dataCells)) {
+				const value = $cells.eq(Number(idx)).find('input').val();
+				values[def.formName] = value;
+			}
 
 			return fetch('/payment_methods', {
 				method: 'PATCH',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ id, name, statement_day, due_day })
+				body: JSON.stringify({ id, ...values })
 			});
 		});
 
@@ -43,23 +60,18 @@ class PaymentMethodsPageController extends Controller {
 		window.location.reload();
 	}
 
-	static enableEdits(source: HTMLElement) {
-		const $paymentMethodItem = $(source).parents('.PaymentMethodItem');
-		const $nameCell = $paymentMethodItem.find('td:nth-child(2)');
-		const name = $paymentMethodItem.data('name');
-		$nameCell.empty().append(`<input type="text" name="name" value="${name}" />`);
+	public discardEdits() {
+		const $rows = this.$element.find('.PaymentMethodsTable tbody tr');
+		for (const item of $rows.get()) {
+			const $cells = $(item).find('td');
+			
+			for (const [idx, def] of Object.entries(dataCells)) {
+				$cells.eq(Number(idx)).empty().text(item.dataset[def.dataName]);
+			}
+		}
 
-		const $statementDayCell = $paymentMethodItem.find('td:nth-child(3)');
-		const statementDay = $paymentMethodItem.data('statement-day');
-		$statementDayCell.empty().append(`<input type="number" name="statement_day" value="${statementDay}" min=1 max=31 />`);
-
-		const $dueDayCell = $paymentMethodItem.find('td:nth-child(4)');
-		const dueDay = $paymentMethodItem.data('due-day');
-		$dueDayCell.empty().append(`<input type="number" name="due_day" value="${dueDay}" min=1 max=31 />`);
-
-		$('.PaymentMethodsTableOptions a.Disabled').removeClass('Disabled');
+		$('.PaymentMethodsTableOptions a').addClass('Disabled');
 	}
 }
 
-expose('PaymentMethodsPageController', PaymentMethodsPageController);
 Controllers.register('PaymentMethodsPage', PaymentMethodsPageController);

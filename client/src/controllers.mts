@@ -9,7 +9,7 @@ export class Controller {
 
 	public mount() {}
 
-	public emitDirectEvent(handler: string) {
+	public emitDirectEvent(handler: string, event?: unknown) {
 		const parentElement = this.$element.parent().get(0);
 		const parentController = Controllers.getOfElement(parentElement);
 		if (!parentController) {
@@ -23,7 +23,7 @@ export class Controller {
 			return;
 		}
 		
-		fn.call(parentController);
+		fn.call(parentController, event);
 	}
 }
 

@@ -29,7 +29,7 @@ class LinkController extends Controller {
 		const firesActionName = this.$element.attr("fires-action");
 		if (!firesActionName) return;
 
-		this.emitDirectEvent(firesActionName);
+		this.emitDirectEvent(firesActionName, event);
 	}
 }
 

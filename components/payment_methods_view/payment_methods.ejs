@@ -1,6 +1,6 @@
 <% const methods = Models.PaymentMethod.listAll(); %> 
 
-<div controller="PaymentMethodsPage">
+<div controller="PaymentMethodsPage" class="PaymentMethodsPage">
 	<h1>Meios de Pagamento</h1>
 
 	<div class="PaymentMethodsContainer">
@@ -49,7 +49,7 @@
 			<div class="ContextMenu">
 				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
 				<ul class="ContextMenuList">
-					<li onclick="PaymentMethodsPageController.enableEdits(this)">Editar</li>
+					<li controller="Link" fires-action="enableEdits">Editar</li>
 					<hr/>
 					<li class="ContextMenuActionItem">
 						<form action="#" method="POST">

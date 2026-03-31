@@ -1,26 +1,27 @@
-.PaymentMethodsContainer {
-	display: inline-block;
-	min-width: 30rem;
-}
+.PaymentMethodsPage {
+	.PaymentMethodsContainer {
+		display: inline-block;
+		min-width: 30rem;
+	}
 
-.PaymentMethodsTable {
-	width: 100%;
-}
+	.PaymentMethodsTable {
+		width: 100%;
 
-.PaymentMethodsTable th:nth-child(1),
-.PaymentMethodsTable th:nth-child(3) {
-	width: 0;
-}
+		th:nth-child(1), th:nth-child(3) {
+			width: 0;
+		}
 
-.PaymentMethodsTable input {
-	width: 100%;
-}
+		input {
+			width: 100%;
+		}
+	}
 
-.PaymentMethodsTableOptions {
-	width: 100%;
-	margin-top: .5rem;
-}
+	.PaymentMethodsTableOptions {
+		width: 100%;
+		margin-top: .5rem;
 
-.PaymentMethodsTableOptions .RightOption {
-	float: right;
+		.RightOption {
+			float: right;
+		}
+	}
 }
