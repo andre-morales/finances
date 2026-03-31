@@ -1,57 +1,45 @@
-<% const methods = Models.PaymentMethod.listAll(); %> 
+<% const categories = Models.Category.listAll(); %> 
 
-<link rel="stylesheet" href="/res/payment_methods.css" />
+<link rel="stylesheet" href="/components/categories_view/categories.css" />
 
-<div controller="PaymentMethodsPage">
-	<h1>Meios de Pagamento</h1>
-
-	<div class="PaymentMethodsContainer">
-		<table class="PaymentMethodsTable">
+<div controller="CategoriesPage" class="CategoriesPage">
+	<h1>Categorias</h1>
+	<div class="CategoriesContainer">
+		<table class="CategoriesTable">
 			<thead>
 				<tr>
 					<th>ID</th>
 					<th>Nome</th>
-					<th>Fechamento</th>
-					<th>Vencimento</th>
 					<th></th>
 				</tr>
 			</thead>
 			<tbody>
-				<% methods.forEach(paymentMethod) %>
+				<% categories.forEach(category) %>
 			</tbody>
 		</table>
-		<div class="PaymentMethodsTableOptions">
+		<div class="CategoriesTableOptions">
 			<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
 			<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
 		</div>
 	</div>
 
-	<h2>Adicionar novo meio</h2>
+	<h2>Adicionar nova categoria</h2>
 	<form action="#" method="POST">
 		<input type="text" name="name" placeholder="Nome..." />
-		<input type="number" name="statement_day" placeholder="Dia de fechamento..." min=1 max=31 />
-		<input type="number" name="due_day" placeholder="Dia de vencimento..." min=1 max=31 />
 		<button type="submit">Confirmar</button>
 		<input type="hidden" name="method" value="add" />
 	</form>
 </div>
 
-<% function paymentMethod({id, name, statement_day, due_day}) {%>
-	<tr class="PaymentMethodItem"
-		data-id="<%= id %>"
-		data-name="<%= name %>"
-		data-statement-day="<%= statement_day %>"
-		data-due-day="<%= due_day %>">
-
+<% function category({id, name}) {%>
+	<tr class="CategoryItem" data-id="<%= id %>" data-name="<%= name %>">
 		<td><%= id %></td>
 		<td><%= name %></td>
-		<td><%= statement_day %></td>
-		<td><%= due_day %></td>
 		<td>
 			<div class="ContextMenu">
 				<button class="ContextMenuAnchor" onclick="MenuButton.click(this);">...</button>
 				<ul class="ContextMenuList">
-					<li onclick="PaymentMethodsPageController.enableEdits(this)">Editar</li>
+					<li onclick="CategoriesPageController.enableEdits(this)">Editar</li>
 					<hr/>
 					<li class="ContextMenuActionItem">
 						<form action="#" method="POST">

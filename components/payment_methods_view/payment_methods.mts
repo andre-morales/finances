@@ -1,5 +1,3 @@
-import {Controller, Controllers} from './controllers.mjs';
-
 class PaymentMethodsPageController extends Controller {
 	constructor(element: HTMLElement, id: string) {
 		super(element, id);

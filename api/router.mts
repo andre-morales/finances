@@ -9,7 +9,7 @@ import Components from './routers/components.mts';
 export function getRouter(): Express.Router {
 	const router = Express.Router();
 	router.get('/', (req, res) => {
-		renderView(req, res, 'home');
+		renderView(req, res, 'views/home');
 	});
 
 	router.use('/accounts', Accounts());

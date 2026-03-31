@@ -23,7 +23,7 @@ export default function getRouter() {
 		res.redirect('/expenses');
 	})
 	.get('/', (req, res) => {
-		renderView(req, res, 'expenses');
+		renderView(req, res, 'views/expenses');
 	});
 	return router;
 }

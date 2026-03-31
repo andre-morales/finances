@@ -1,6 +1,7 @@
 {
 	"compilerOptions": {
 		"module": "preserve",
+		"lib": ["DOM", "ESNext"],
 		"types": ["zepto"],
 		"noEmit": true
 	},

@@ -20,7 +20,7 @@ export default function getRouter() {
 		res.status(200).end();
 	})
 	.get('/', (req, res) => {
-		renderView(req, res, 'categories');
+		renderView(req, res, 'components/categories_view/categories');
 	});
 	return router;
 }
