@@ -72,3 +72,6 @@ export class Controllers {
 		return this.getInstance(ikey);
 	}
 }
+
+expose("Controller", Controller);
+expose("Controllers", Controllers);

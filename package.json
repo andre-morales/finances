@@ -3,7 +3,7 @@
   "private": true,
   "author": "andre-morales",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "main": "api/main.mts",
   "scripts": {
     "client:build:watch": "tsc -p client -w"

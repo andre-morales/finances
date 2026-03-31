@@ -1,10 +1,12 @@
 {
 	"compilerOptions": {
+		"composite": true,
 		"module": "preserve",
 		"lib": ["ESNext", "DOM"],
 		"outDir": "../public/js/",
+		"declarationDir": "types",
 		"rootDir": "src",
 		"types": [ "zepto" ],
 	},
-	"include": [ "src/*.mts", "src/*.ts" ],
+	"include": [ "src/*.mts", "src/*.d.ts" ],
 }
