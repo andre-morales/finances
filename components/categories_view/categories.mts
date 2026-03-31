@@ -1,3 +1,5 @@
+import './categories.scss';
+
 class CategoriesPageController extends Controller {
 	constructor(element: HTMLElement, id: string) {
 		super(element, id);
