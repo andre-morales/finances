@@ -6,8 +6,10 @@
 		"noEmit": true
 	},
 	"include": [
-		"./**/*.mts", "globals.d.ts",
+		"./**/*.mts",
+		"./**/*.ts",
 	],
+	"exclude": ["build.mts"],
 	"references": [
 		{"path": "../client"}
 	]

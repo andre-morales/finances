@@ -26,21 +26,6 @@ export class Controller {
 
 			currentElement = controller.$element.parent().get(0);
 		}
-
-		/*const parentElement = this.$element.parent().get(0);
-		const parentController = Controllers.getOfElement(parentElement);
-		if (!parentController) {
-			console.error(`No controller found to handle ${handler}.`);
-			return;
-		}
-
-		const fn: Function = (parentController as any)[handler];
-		if (!fn) {
-			console.error(`Parent controller`, parentController, `has no handler ${handler}`);
-			return;
-		}
-		
-		fn.call(parentController, event);*/
 	}
 }
 

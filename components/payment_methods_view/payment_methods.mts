@@ -1,21 +1,9 @@
 import './payment_methods.scss';
 
-const dataCells = {
-	1: {
-		dataName: 'name',
-		formName: 'name',
-		input: '<input type="text" />'
-	},
-	2: {
-		dataName: 'statementDay',
-		formName: 'statement_day',
-		input: '<input type="number" min=1 max=31 />'
-	},
-	3: {
-		dataName: 'dueDay',
-		formName: 'due_day',
-		input: '<input type="number" min=1 max=31 />'
-	},
+const cellDefs = {
+	name: { id: 1, input: '<input type="text" />' },
+	statementDay: { id: 2, input: '<input type="number" min=1 max=31 />' },
+	dueDay: { id: 3, input: '<input type="number" min=1 max=31 />' },
 }
 
 class PaymentMethodsPageController extends Controller {
@@ -26,10 +14,12 @@ class PaymentMethodsPageController extends Controller {
 	public enableEdits(event: PointerEvent) {
 		const $item = $(event.target).parents('.PaymentMethodItem');
 
-		for (const [idx, def] of Object.entries(dataCells)) {
-			const $cell = $item.find(`td:nth-child(${Number(idx) + 1})`);
-			const currentValue = $item.get(0).dataset[def.dataName];
-			const $formField = $(def.input).attr('name', def.formName).val(currentValue);
+		for (const [field, def] of Object.entries(cellDefs)) {
+			const $cell = $item.find(`td:nth-child(${def.id + 1})`);
+			const currentValue = $item.get(0).dataset[field];
+			const $formField = $(def.input)
+				.attr('name', toSnakeCase(field))
+				.val(currentValue);
 			$cell.empty().append($formField);
 		}
 
@@ -43,10 +33,10 @@ class PaymentMethodsPageController extends Controller {
 			const $cells = $row.find('td');
 
 			const id = $row.data('id');
-			const values = {};
-			for (const [idx, def] of Object.entries(dataCells)) {
-				const value = $cells.eq(Number(idx)).find('input').val();
-				values[def.formName] = value;
+			const values: any = {};
+			for (const [field, def] of Object.entries(cellDefs)) {
+				const value = $cells.eq(def.id).find('input').val();
+				values[toSnakeCase(field)] = value;
 			}
 
 			return fetch('/payment_methods', {
@@ -65,8 +55,8 @@ class PaymentMethodsPageController extends Controller {
 		for (const item of $rows.get()) {
 			const $cells = $(item).find('td');
 			
-			for (const [idx, def] of Object.entries(dataCells)) {
-				$cells.eq(Number(idx)).empty().text(item.dataset[def.dataName]);
+			for (const [field, def] of Object.entries(cellDefs)) {
+				$cells.eq(def.id).text(item.dataset[field]!);
 			}
 		}
 
