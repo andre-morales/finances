@@ -1,0 +1,10 @@
+{% macro contextMenu(content) %}
+	<div controller="ContextMenu" class="ContextMenu">
+		<button class="ContextMenuAnchor">...</button>
+		<ul class="ContextMenuList">
+			
+				{{ content | safe }}
+			
+		</ul>
+	</div>
+{% endmacro %}
