@@ -1,0 +1,72 @@
+{% set expenses = Models.Expense.listAll() %}
+{% set paymentMethods = Models.PaymentMethod.listAll() %}
+{% set categories = Models.Category.listAll() %}
+{% set accounts = Models.Account.listAll() %}
+
+{% macro main() %}
+	<h1>Gastos</h1>
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Nome</th>
+				<th>Dia</th>
+				<th>Categoria</th>
+				<th>Meio de Pgto.</th>
+				<th>Conta</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for item in expenses %}
+				{{ expense(item) }}
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<h2>Adicionar novo gasto</h2>
+	<form action="/expenses" method="POST">
+		<input type="text" name="name" placeholder="Nome..." />
+		<input type="date" name="date" placeholder="Dia..." />
+		<select name="category">
+			<option value="">(Nenhuma)</option>
+			{% for cat in categories %}
+				<option value={{ cat.id }}> {{ cat.name }}</option>
+			{% endfor %}
+		</select>
+		<select name="paymentMethod">
+			<option value="">(Nenhum)</option>
+			{% for pm in paymentMethods %}
+				<option value={{ pm.id }}> {{ pm.name }}</option>
+			{% endfor %}
+		</select>
+		<select name="account">
+			<option value="">(Nenhuma)</option>
+			{% for acc in accounts %}
+				<option value={{ acc.id }}> {{ acc.name }}</option>
+			{% endfor %}
+		</select>
+		<button type="submit">Confirmar</button>
+		<input type="hidden" name="method" value="add" />
+	</form>
+{% endmacro %}
+
+{% macro expense(item) %}
+	<tr>
+		<td>{{ item.id}}</td>
+		<td>{{ item.name }}</td>
+		<td>{{ item.date or '-' }}</td>
+		<td>{{ item.categoryName or '-' }}</td>
+		<td>{{ item.paymentMethodName or '-' }}</td>
+		<td>{{ item.accountName or '-' }}</td>
+		<td>
+			<form action="/expenses" method="POST">
+				<button type="submit">Remover</button>
+				<input type="hidden" name="method" value="delete" />
+				<input type="hidden" name="id" value="{{ item.id }}" />
+			</form>
+		</td>
+	</tr>
+{% endmacro %}
+
+{{ main() }}

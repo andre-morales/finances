@@ -21,5 +21,5 @@ export function getRouter(): Express.Router {
 }
 
 export function renderView(req: Express.Request, res: Express.Response, view: string) {
-	res.render('body', { Models, view });
+	res.render('views/body', { Models, view });
 }

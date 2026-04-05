@@ -1,0 +1,59 @@
+{% set categories = Models.Category.listAll() %} 
+
+{% macro main() %}
+	<div controller="CategoriesPage" class="CategoriesPage">
+		<h1>Categorias</h1>
+		<div class="CategoriesContainer">
+			<table class="CategoriesTable">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Nome</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for cat in categories %}
+						{{ category(cat) }}
+					{% endfor %}
+				</tbody>
+			</table>
+			<div class="CategoriesTableOptions">
+				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
+				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
+			</div>
+		</div>
+
+		<h2>Adicionar nova categoria</h2>
+		<form action="#" method="POST">
+			<input type="text" name="name" placeholder="Nome..." />
+			<button type="submit">Confirmar</button>
+			<input type="hidden" name="method" value="add" />
+		</form>
+	</div>
+{% endmacro %}
+
+{% macro category(item) %}
+	<tr class="CategoryItem" data-id="{{ item.id }}" data-name="{{ item.name }}">
+		<td>{{ item.id }}</td>
+		<td>{{ item.name }} </td>
+		<td>
+			<div controller="ContextMenu" class="ContextMenu">
+				<button class="ContextMenuAnchor">...</button>
+				<ul class="ContextMenuList">
+					<li onclick="CategoriesPageController.enableEdits(this)">Editar</li>
+					<hr/>
+					<li class="ContextMenuActionItem">
+						<form action="#" method="POST">
+							<button type="submit">Remover</button>
+							<input type="hidden" name="method" value="delete" />
+							<input type="hidden" name="id" value="{{ item.id }}" />
+						</form>
+					</li>
+				</ul>
+			</div>
+		</td>
+	</tr>
+{% endmacro %}
+
+{{ main() }}

@@ -1,6 +1,7 @@
 import Express from 'express';
 import {getRouter as mainRouter} from './router.mts';
 import * as Database from './database.mts';
+import Nunjucks from 'nunjucks';
 
 let app: Express.Application;
 
@@ -11,7 +12,10 @@ async function main() {
 
 function initExpress() {
 	app = Express();
-	app.set('view engine', 'ejs');
+	Nunjucks.configure({
+		express: app
+	});
+	app.set('view engine', 'njk');
 
 	app.use(Express.urlencoded());
 	app.use(Express.json());

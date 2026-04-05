@@ -21,7 +21,7 @@ export default function getRouter() {
 		res.status(200).end();
 	})
 	.get('/', (req, res) => {
-		renderView(req, res, 'components/accounts_view/accounts.ejs');
+		renderView(req, res, 'components/accounts_view/accounts');
 	});
 	return router;
 }

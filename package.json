@@ -16,11 +16,13 @@
     "esbuild": "^0.27.4",
     "esbuild-sass-plugin": "^3.7.0",
     "express": "^5.2.1",
+    "nunjucks": "^3.2.4",
     "typescript": "^6.0.2"
   },
   "devDependencies": {
     "@types/ejs": "^3.1.5",
     "@types/express": "^5.0.6",
+    "@types/nunjucks": "^3.2.6",
     "@types/zepto": "^1.0.36",
     "ejs-lint": "^2.0.1"
   },
