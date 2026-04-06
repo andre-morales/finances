@@ -1,3 +1,5 @@
+{% import "../context_menu/context_menu.njk" as ContextMenu %}
+
 {% set categories = Models.Category.listAll() %} 
 
 {% macro main() %}
@@ -38,20 +40,17 @@
 		<td>{{ item.id }}</td>
 		<td>{{ item.name }} </td>
 		<td>
-			<div controller="ContextMenu" class="ContextMenu">
-				<button class="ContextMenuAnchor">...</button>
-				<ul class="ContextMenuList">
-					<li onclick="CategoriesPageController.enableEdits(this)">Editar</li>
-					<hr/>
-					<li class="ContextMenuActionItem">
-						<form action="#" method="POST">
-							<button type="submit">Remover</button>
-							<input type="hidden" name="method" value="delete" />
-							<input type="hidden" name="id" value="{{ item.id }}" />
-						</form>
-					</li>
-				</ul>
-			</div>
+			{% call ContextMenu.contextMenu() %}
+				<li onclick="CategoriesPageController.enableEdits(this)">Editar</li>
+				<hr/>
+				<li class="ContextMenuActionItem">
+					<form action="#" method="POST">
+						<button type="submit">Remover</button>
+						<input type="hidden" name="method" value="delete" />
+						<input type="hidden" name="id" value="{{ item.id }}" />
+					</form>
+				</li>
+			{% endcall %}
 		</td>
 	</tr>
 {% endmacro %}

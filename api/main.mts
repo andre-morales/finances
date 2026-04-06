@@ -12,10 +12,11 @@ async function main() {
 
 function initExpress() {
 	app = Express();
-	Nunjucks.configure({
-		express: app
-	});
 	app.set('view engine', 'njk');
+	Nunjucks.configure({
+		express: app,
+		autoescape: false,
+	});
 
 	app.use(Express.urlencoded());
 	app.use(Express.json());

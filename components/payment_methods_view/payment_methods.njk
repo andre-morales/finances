@@ -52,7 +52,7 @@
 		<td>{{ item.statement_day }}</td>
 		<td>{{ item.due_day }}</td>
 		<td>
-			{% set items %}
+			{% call ContextMenu.contextMenu() %}
 				<li controller="Link" fires-action="enableEdits">Editar</li>
 				<hr/>
 				<li class="ContextMenuActionItem">
@@ -62,8 +62,7 @@
 						<input type="hidden" name="id" value="{{ item.id }}" />
 					</form>
 				</li>
-			{% endset %}
-			{{ ContextMenu.contextMenu(items) }}
+			{% endcall %}
 		</td>
 	</tr>
 {% endmacro %}
