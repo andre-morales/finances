@@ -25,9 +25,9 @@ CREATE TABLE Expense (
 	paymentMethod INTEGER,
 	account INTEGER,
 	
-	FOREIGN KEY(category) REFERENCES Category(id),
-	FOREIGN KEY(paymentMethod) REFERENCES PaymentMethod(id),
-	FOREIGN KEY(account) REFERENCES Account(id)
+	FOREIGN KEY(category) REFERENCES Category(id) ON DELETE SET NULL,
+	FOREIGN KEY(paymentMethod) REFERENCES PaymentMethod(id) ON DELETE SET NULL,
+	FOREIGN KEY(account) REFERENCES Account(id) ON DELETE SET NULL
 );
 
 COMMIT TRANSACTION;

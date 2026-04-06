@@ -1,3 +1,4 @@
 import './accounts_view/accounts.mjs';
 import './categories_view/categories.mjs';
 import './payment_methods_view/payment_methods.mjs';
+import './context_menu/context_menu.mjs';

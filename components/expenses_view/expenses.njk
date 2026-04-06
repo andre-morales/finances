@@ -31,19 +31,22 @@
 		<select name="category">
 			<option value="">(Nenhuma)</option>
 			{% for cat in categories %}
-				<option value={{ cat.id }}> {{ cat.name }}</option>
+				{% set isSelected = "selected" if cat == categories[0] %}
+				<option value={{ cat.id }} {{ isSelected }}> {{ cat.name }}</option>
 			{% endfor %}
 		</select>
 		<select name="paymentMethod">
 			<option value="">(Nenhum)</option>
 			{% for pm in paymentMethods %}
-				<option value={{ pm.id }}> {{ pm.name }}</option>
+				{% set isSelected = "selected" if pm == paymentMethods[0] %}
+				<option value={{ pm.id }} {{ isSelected }}> {{ pm.name }}</option>
 			{% endfor %}
 		</select>
 		<select name="account">
 			<option value="">(Nenhuma)</option>
 			{% for acc in accounts %}
-				<option value={{ acc.id }}> {{ acc.name }}</option>
+				{% set isSelected = "selected" if acc == accounts[0] %}
+				<option value={{ acc.id }} {{ isSelected }}> {{ acc.name }}</option>
 			{% endfor %}
 		</select>
 		<button type="submit">Confirmar</button>

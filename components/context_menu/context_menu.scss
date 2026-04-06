@@ -1,0 +1,43 @@
+.ContextMenu {
+	position: relative;
+
+	hr {
+		border: none;
+		border-bottom: solid 1px #666;
+		margin: 0.125rem 0.125rem;
+	}
+
+	.ContextMenuList {
+		display: none;
+		position: absolute;
+		z-index: 1;
+		top: 100%;
+		left: 0;
+		list-style: none;
+		background-color: rgb(30, 30, 28);
+
+		&.Visible {
+			display: block;
+		}
+
+		.ContextMenuActionItem {
+			padding: 0;
+
+			button {
+				padding: 0.5rem;
+				height: auto;
+				background-color: transparent;
+			}
+		}
+
+		li {
+			padding: 0.5rem;
+			white-space: nowrap;
+			text-align: left;
+
+			&:hover {
+				background-color: rgb(115, 115, 95)
+			}
+		}
+	}	
+}
