@@ -22,9 +22,12 @@ export function listAll() {
 			Expense.id,
 			Expense.name,
 			Expense.date,
-			Category.name as categoryName,
+			Category.id AS categoryId,
+			Category.name AS categoryName,
+			Account.id AS accountId,
 			Account.name AS accountName,
-			PaymentMethod.name as paymentMethodName
+			PaymentMethod.id AS paymentMethodId,
+			PaymentMethod.name AS paymentMethodName
 		FROM Expense 
 		LEFT JOIN Account ON account = Account.id
 		LEFT JOIN Category ON category = Category.id

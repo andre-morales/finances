@@ -16,6 +16,8 @@ function initExpress() {
 	Nunjucks.configure({
 		express: app,
 		autoescape: false,
+		dev: true,
+		noCache: true,
 	});
 
 	app.use(Express.urlencoded());

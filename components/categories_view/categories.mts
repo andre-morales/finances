@@ -18,7 +18,6 @@ class CategoriesPageController extends Controller {
 	}
 
 	public async saveEdits() {
-		console.log(this);
 		const $rows = this.$element.find('.CategoriesTable tbody tr');
 		const promises = $rows.get().map((item) => {
 			const $row = $(item);

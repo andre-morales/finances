@@ -1,13 +1,21 @@
-export class Controller {
+export class Controller<Data = void> {
 	public readonly key: string;
 	public readonly $element: $Element;
+	public readonly data: Data;
 
 	public constructor(element: HTMLElement, key: string) {
 		this.$element = $(element);
 		this.key = key;
+
+		const dataAttr = this.$element.attr('controller-data');
+		this.data = (dataAttr) ? JSON.parse(dataAttr) : null;
 	}
 
-	public mount() {}
+	public mount() {
+		this.onMount();		
+	}
+
+	public onMount() {}
 
 	public emitDirectEvent(handler: string, event?: unknown) {
 		let currentElement = this.$element.parent().get(0);
@@ -34,8 +42,8 @@ export class Controllers {
 	private static instances: { [key: string]: Controller } = {};
 	private static lastKey = 0;
 
-	public static register(name: string, ctor: typeof Controller) {
-		this.registry[name] = ctor;
+	public static register<T>(name: string, ctor: typeof Controller<T>) {
+		this.registry[name] = ctor as typeof Controller;
 	}
 
 	public static create(name: string, element: HTMLElement) {
