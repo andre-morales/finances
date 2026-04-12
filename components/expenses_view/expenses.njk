@@ -9,27 +9,34 @@
 	{% set data = { accounts: accounts, categories: categories, paymentMethods: paymentMethods } %}
 	<div controller="ExpensesPage" class="ExpensesPage" controller-data='{{ data | dump }}'>
 		<h1>Gastos</h1>
-		<table>
-			<thead>
-				<tr>
-					<th>ID</th>
-					<th>Nome</th>
-					<th>Dia</th>
-					<th>Categoria</th>
-					<th>Meio de Pgto.</th>
-					<th>Conta</th>
-					<th></th>
-				</tr>
-			</thead>
-			<tbody>
-				{% for item in expenses %}
-					{{ expense(item) }}
-				{% endfor %}
-			</tbody>
-		</table>
+		
+		<div class="ExpensesContainer">
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Nome</th>
+						<th>Dia</th>
+						<th>Categoria</th>
+						<th>Meio de Pgto.</th>
+						<th>Conta</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for item in expenses %}
+						{{ expense(item) }}
+					{% endfor %}
+				</tbody>
+			</table>
+			<div class="TableOptions">
+				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
+				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
+			</div>
+		</div>
 
 		<h2>Adicionar novo gasto</h2>
-		<form action="/expenses" method="POST">
+		<form action="#" method="POST">
 			<input type="text" name="name" placeholder="Nome..." />
 			<input type="date" name="date" placeholder="Dia..." />
 			<select name="category">
@@ -60,20 +67,18 @@
 {% endmacro %}
 
 {% macro expense(item) %}
-	<tr class="ExpenseItem"
-		data-id="{{ item.id }}"
-		data-name="{{ item.name }}"
-		data-date="{{ item.date }}"
-		data-category="{{ item.categoryId }}"
-		data-payment-method="{{ item.paymentMethodId }}"
-		data-account="{{ item.accountId }}"
-		>
-		<td>{{ item.id}}</td>
-		<td>{{ item.name }}</td>
-		<td>{{ item.date or '-' }}</td>
-		<td>{{ item.categoryName or '-' }}</td>
-		<td>{{ item.paymentMethodName or '-' }}</td>
-		<td>{{ item.accountName or '-' }}</td>
+	<tr class="ExpenseItem" data-id="{{ item.id }}">
+		<td>{{ item.id }}</td>
+		<td controller="EditableCell" data-type="text" data-field="name"
+			data-value="{{ item.name }}">{{ item.name }}</td>
+		<td controller="EditableCell" data-type="date" data-field="date"
+			data-value="{{ item.date }}">{{ item.date or '-' }}</td>
+		<td controller="EditableCell" data-type="select" data-field="category"
+			data-value="{{ item.categoryId }}">{{ item.categoryName or '-' }}</td>
+		<td controller="EditableCell" data-type="select" data-field="paymentMethod"
+			data-value="{{ item.paymentMethodId }}">{{ item.paymentMethodName or '-' }}</td>
+		<td controller="EditableCell" data-type="select" data-field="account"
+			data-value="{{ item.accountId }}">{{ item.accountName or '-' }}</td>
 		<td>
 			{% call ContextMenu.contextMenu() %}
 				<li controller="Link" fires-action="enableEdits">Editar</li>

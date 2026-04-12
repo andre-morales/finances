@@ -1,7 +1,10 @@
 import ESBuild from 'esbuild';
 
-ESBuild.build({
+const context = await ESBuild.context({
 	entryPoints: [ 'client/src/entry.mts' ],
 	bundle: true,
-	outfile: 'public/packs/client.pack.js'
+	outfile: 'public/packs/client.pack.js',
+	
 });
+
+context.watch();

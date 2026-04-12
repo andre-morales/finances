@@ -13,12 +13,13 @@ async function main() {
 function initExpress() {
 	app = Express();
 	app.set('view engine', 'njk');
-	Nunjucks.configure({
+	const env = Nunjucks.configure({
 		express: app,
 		autoescape: false,
 		dev: true,
 		noCache: true,
 	});
+	env.addFilter('json', (text) => JSON.parse(text));
 
 	app.use(Express.urlencoded());
 	app.use(Express.json());

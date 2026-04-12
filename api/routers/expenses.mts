@@ -21,6 +21,10 @@ export default function getRouter() {
 		}
 
 		res.redirect('/expenses');
+	}).patch('/', (req, res) => {
+		const {id, name, date, category, paymentMethod, account} = req.body;
+		Models.Expense.patch(id, name, date, category, paymentMethod, account);
+		res.status(200).end();
 	})
 	.get('/', (req, res) => {
 		renderView(req, res, 'components/expenses_view/expenses');

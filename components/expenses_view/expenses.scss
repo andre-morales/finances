@@ -1,0 +1,31 @@
+.ExpensesPage {
+	.ExpensesContainer {
+		display: inline-block;
+		min-width: 30rem;
+	}
+
+	table {
+		width: 100%;
+
+		th:nth-child(1), th:nth-child(3) {
+			width: 0;
+		}
+
+		td {
+			white-space: nowrap;
+		}
+
+		input {
+			width: 100%;
+		}
+	}	
+
+	.TableOptions {
+		width: 100%;
+		margin-top: .5rem;
+
+		.RightOption {
+			float: right;
+		}
+	}
+}

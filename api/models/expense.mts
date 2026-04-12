@@ -1,4 +1,4 @@
-import { db } from '../database.mts';
+import { db, updateSet } from '../database.mts';
 
 export function add(name: string, day: Date, category?: number, paymentMethod?: number, account?: number) {
 	db.prepare(
@@ -10,6 +10,17 @@ export function add(name: string, day: Date, category?: number, paymentMethod?: 
 		paymentMethod ? paymentMethod : null,
 		account ? account : null
 	);
+}
+
+export function patch(id: string, name: string, date: string, category: string, paymentMethod: string, account: string) {
+	if (!id) throw new Error("Id is invalid.");
+
+	const set = updateSet({	name, date, category, paymentMethod, account });
+	if (!set) return;
+
+	db.prepare(
+		`UPDATE Expense SET ${set.setString} WHERE id = ?`
+	).run(...set.values, id);
 }
 
 export function remove(id: string) {

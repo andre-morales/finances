@@ -42,11 +42,22 @@ export class Controllers {
 	private static instances: { [key: string]: Controller } = {};
 	private static lastKey = 0;
 
-	public static register<T>(name: string, ctor: typeof Controller<T>) {
-		this.registry[name] = ctor as typeof Controller;
+	public static initControllers() {
+		const elements = $('*[controller]').get();
+		for (const element of elements) {
+			const controllerId = element.getAttribute('controller');
+			if (!controllerId) continue;
+
+			const ctor = Controllers.create(controllerId, element);
+			if (!ctor) continue;
+		}
+
+		for (const instance of Object.values(this.instances)) {
+			instance.mount();
+		}
 	}
 
-	public static create(name: string, element: HTMLElement) {
+	private static create(name: string, element: HTMLElement) {
 		const ctor = this.registry[name];
 		if (!ctor) {
 			console.error(`Controller type ${name} is unknown.`);
@@ -58,19 +69,17 @@ export class Controllers {
 
 		element.setAttribute('ikey', key);
 		this.instances[key] = instance;
-
-		instance.mount();
 	}
 
-	public static getInstance(key: string): Controller {
-		return this.instances[key];
+	public static register<T>(name: string, ctor: typeof Controller<T>) {
+		this.registry[name] = ctor as typeof Controller;
 	}
 
-	public static getOfElement(element: HTMLElement) {
+	public static getOfElement<ControllerType extends Controller>(element: HTMLElement): ControllerType | null {
 		const $elem = $(element);
 		const selfIkey = $elem.attr('ikey');
 		if (selfIkey) {
-			return this.getInstance(selfIkey);
+			return this.getInstance(selfIkey) as ControllerType;
 		}
 
 		const $nearestController = $elem.closest('*[ikey]');
@@ -79,7 +88,11 @@ export class Controllers {
 		const ikey = $nearestController.attr('ikey');
 		if (!ikey) return null;
 
-		return this.getInstance(ikey);
+		return this.getInstance(ikey) as ControllerType;
+	}
+
+	private static getInstance(key: string): Controller {
+		return this.instances[key];
 	}
 }
 

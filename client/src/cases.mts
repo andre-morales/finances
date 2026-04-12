@@ -29,7 +29,7 @@ function toSeparatorCase(text: string, separator: string) {
 	let emit = '';
 	for (const char of text) {
 		if (char.toUpperCase() == char) {
-			emit += `${char.toLowerCase()}${separator}`;
+			emit += `${separator}${char.toLowerCase()}`;
 		} else {
 			emit += char;
 		}

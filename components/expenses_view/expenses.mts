@@ -1,16 +1,9 @@
 import './expenses.scss';
+import { EditableCell } from '../editable_cell/editable_cell.mjs';
 
 interface DBObject {
 	id: string;
 	name: string;
-}
-
-interface CellDefs {
-	[key: string]: {
-		id: number,
-		input: string,
-		options?: DBObject[]
-	}
 }
 
 class ExpensesPageController extends Controller<{
@@ -18,58 +11,52 @@ class ExpensesPageController extends Controller<{
 	paymentMethods: DBObject[];
 	categories: DBObject[];
 }> {
-	private cellDefs: CellDefs = {
-		name: { id: 1, input: '<input type="text" />' },
-		date: { id: 2, input: '<input type="date" />' },
-		category: { id: 3, input: '<select>', options: this.data.categories },
-		paymentMethod: { id: 4, input: '<select>', options: this.data.paymentMethods },
-		account: { id: 5, input: '<select>', options: this.data.accounts },
-	};
+	onMount() {
+		this.fieldOptions('category', this.data.categories);
+		this.fieldOptions('account', this.data.accounts);
+		this.fieldOptions('paymentMethod', this.data.paymentMethods);
+	}
 
-	constructor(element: HTMLElement, id: string) {
-		super(element, id);
+	private fieldOptions(field: string, options: DBObject[]) {
+		this.$element.find(`td[data-field=${field}]`).forEach((el) => {
+			Controllers.getOfElement<EditableCell>(el)!.setOptions(options);
+		});
 	}
 
 	public enableEdits(event: PointerEvent) {
 		const $item = $(event.target).parents('.ExpenseItem');
+		$item.find('td[controller]').forEach((cell) => {
+			Controllers.getOfElement<EditableCell>(cell)!.edit();
+		});
 
-		for (const [field, def] of Object.entries(this.cellDefs)) {
-			const $cell = $item.find(`td:nth-child(${def.id + 1})`);
-
-			const $formField = this.createInput($item.get(0), field);
-			$cell.empty().append($formField);
-		}
-		$('.CategoriesTableOptions a.Disabled').removeClass('Disabled');
+		$('.TableOptions a.Disabled').removeClass('Disabled');
 	}
 
 	public discardEdits() {
+		this.$element.find('td[controller]').forEach((cell) => {
+			Controllers.getOfElement<EditableCell>(cell)!.discard();
+		});
 		
+		$('.TableOptions a').addClass('Disabled');
 	}
 
 	public async saveEdits() {
-		
-	}
+		const $rows = this.$element.find('tbody tr');
+		const promises = $rows.get().map((item) => {
+			const $cells = $(item).find('td[controller]').get();
 
-	private createInput(item: HTMLElement, field: string) {
-		const def = this.cellDefs[field];
-		const currentValue = item.dataset[field];
-		const $input = $(def.input);
+			const values = Object.fromEntries($cells.map((cell) => {
+				const controller = Controllers.getOfElement<EditableCell>(cell)!;
+				const value = controller.save();
+				return [cell.dataset.field, value];
+			}));
 
-		if (def.options) {
-			const options = [{id: '', name: '(Nenhuma)'}, ...def.options];
-			for (const opt of options) {
-				const selectedStr = opt.id == currentValue ? 'selected' : '';
-				$input.append(`<option ${selectedStr} value='${opt.id}'>${opt.name}</option>`);
-			}
-		} else {
-			$input.val(currentValue);
-		}
+			IO.patchJson('/expenses', { id: item.dataset.id, ...values });
+		});
 
-		$input.attr('name', toSnakeCase(field));
-
-		return $input;
+		await Promise.all(promises);
+		window.location.reload();
 	}
 }
 
-expose('ExpensesPageController', ExpensesPageController);
 Controllers.register('ExpensesPage', ExpensesPageController);
