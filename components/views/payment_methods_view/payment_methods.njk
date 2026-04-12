@@ -1,47 +1,59 @@
-{% import "../context_menu/context_menu.njk" as ContextMenu %}
+{% import "../../context_menu/context_menu.njk" as ContextMenu %}
 
-{% set accounts = Models.Account.listAll() %}
+{% set paymentMethods = Models.PaymentMethod.listAll() %} 
 
 {% macro main() %}
-	<div controller="AccountsPage" class="AccountsPage">
-		<h1>Contas</h1>
-		<div class="AccountsContainer">
-			<table class="AccountsTable">
+	<div controller="PaymentMethodsPage" class="PaymentMethodsPage">
+		<h1>Meios de Pagamento</h1>
+
+		<div class="PaymentMethodsContainer">
+			<table class="PaymentMethodsTable">
 				<thead>
 					<tr>
 						<th>ID</th>
 						<th>Nome</th>
+						<th>Fechamento</th>
+						<th>Vencimento</th>
 						<th></th>
 					</tr>
 				</thead>
 				<tbody>
-					{% for acc in accounts %}
-						{{ account(acc) }}
+					{% for pm in paymentMethods %}
+						{{ paymentMethod(pm) }}
 					{% endfor %}
 				</tbody>
 			</table>
-			<div class="AccountsTableOptions">
+			<div class="PaymentMethodsTableOptions">
 				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
 				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
 			</div>
 		</div>
 
-		<h2>Adicionar nova conta</h2>
+		<h2>Adicionar novo meio</h2>
 		<form action="#" method="POST">
 			<input type="text" name="name" placeholder="Nome..." />
+			<input type="number" name="statement_day" placeholder="Dia de fechamento..." min=1 max=31 />
+			<input type="number" name="due_day" placeholder="Dia de vencimento..." min=1 max=31 />
 			<button type="submit">Confirmar</button>
 			<input type="hidden" name="method" value="add" />
 		</form>
 	</div>
 {% endmacro %}
 
-{% macro account(item) %}
-	<tr class="AccountItem" data-id="{{ item.id }}" data-name="{{ item.name }}">
+{% macro paymentMethod(item) %}
+	<tr class="PaymentMethodItem"
+		data-id="{{ item.id }}"
+		data-name="{{ item.name }}"
+		data-statement-day="{{ item.statement_day }}"
+		data-due-day="{{ item.due_day }}">
+
 		<td>{{ item.id }}</td>
 		<td>{{ item.name }}</td>
+		<td>{{ item.statement_day }}</td>
+		<td>{{ item.due_day }}</td>
 		<td>
 			{% call ContextMenu.contextMenu() %}
-				<li onclick="AccountsPageController.enableEdits(this)">Editar</li>
+				<li controller="Link" fires-action="enableEdits">Editar</li>
 				<hr/>
 				<li class="ContextMenuActionItem">
 					<form action="#" method="POST">

@@ -1,5 +1,5 @@
 import './expenses.scss';
-import { EditableCell } from '../editable_cell/editable_cell.mjs';
+import { EditableCell } from '../../editable_cell/editable_cell.mjs';
 
 interface DBObject {
 	id: string;
@@ -48,8 +48,10 @@ class ExpensesPageController extends Controller<{
 			const values = Object.fromEntries($cells.map((cell) => {
 				const controller = Controllers.getOfElement<EditableCell>(cell)!;
 				const value = controller.save();
+				if (value === undefined) return [];
+
 				return [cell.dataset.field, value];
-			}));
+			}).filter(v => v.length));
 
 			IO.patchJson('/expenses', { id: item.dataset.id, ...values });
 		});

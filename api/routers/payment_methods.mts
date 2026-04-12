@@ -23,7 +23,7 @@ export default function getRouter() {
 		res.status(200).end();
 	})
 	.get('/', (req, res) => {
-		renderView(req, res, 'components/payment_methods_view/payment_methods');
+		renderView(req, res, 'components/views/payment_methods_view/payment_methods');
 	});
 	return router;
 }

@@ -1,0 +1,58 @@
+{% import "../../context_menu/context_menu.njk" as ContextMenu %}
+
+{% set accounts = Models.Account.listAll() %}
+
+{% macro main() %}
+	<div controller="AccountsPage" class="AccountsPage">
+		<h1>Contas</h1>
+		<div class="AccountsContainer">
+			<table class="AccountsTable">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Nome</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for acc in accounts %}
+						{{ account(acc) }}
+					{% endfor %}
+				</tbody>
+			</table>
+			<div class="AccountsTableOptions">
+				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
+				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
+			</div>
+		</div>
+
+		<h2>Adicionar nova conta</h2>
+		<form action="#" method="POST">
+			<input type="text" name="name" placeholder="Nome..." />
+			<button type="submit">Confirmar</button>
+			<input type="hidden" name="method" value="add" />
+		</form>
+	</div>
+{% endmacro %}
+
+{% macro account(item) %}
+	<tr class="AccountItem" data-id="{{ item.id }}" data-name="{{ item.name }}">
+		<td>{{ item.id }}</td>
+		<td controller="EditableCell" data-field="name" data-value="{{ item.name }}">{{ item.name }}</td>
+		<td>
+			{% call ContextMenu.contextMenu() %}
+				<li onclick="AccountsPageController.enableEdits(this)">Editar</li>
+				<hr/>
+				<li class="ContextMenuActionItem">
+					<form action="#" method="POST">
+						<button type="submit">Remover</button>
+						<input type="hidden" name="method" value="delete" />
+						<input type="hidden" name="id" value="{{ item.id }}" />
+					</form>
+				</li>
+			{% endcall %}
+		</td>
+	</tr>
+{% endmacro %}
+
+{{ main() }}

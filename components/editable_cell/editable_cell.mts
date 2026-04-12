@@ -35,8 +35,8 @@ export class EditableCell extends Controller {
 		this.editing = false;
 	}
 
-	public save(): string | null {
-		if (!this.editing || !this.$input) return null;
+	public save(): string | null | undefined {
+		if (!this.editing || !this.$input) return undefined;
 
 		const value = this.currentValue = this.$input.val();
 		this.$element.data('value', value);
