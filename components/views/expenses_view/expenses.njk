@@ -8,14 +8,14 @@
 {% macro main() %}
 	{% set data = { accounts: accounts, categories: categories, paymentMethods: paymentMethods } %}
 	<div controller="ExpensesPage" class="ExpensesPage" controller-data='{{ data | dump }}'>
-		<h1>Gastos</h1>
-		
-		<div class="ExpensesContainer">
+		<div class="Content">
+			<h1>Gastos</h1>
 			<table>
 				<thead>
 					<tr>
 						<th>ID</th>
 						<th>Nome</th>
+						<th>Valor</th>
 						<th>Dia</th>
 						<th>Categoria</th>
 						<th>Meio de Pgto.</th>
@@ -33,36 +33,37 @@
 				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
 				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
 			</div>
-		</div>
 
-		<h2>Adicionar novo gasto</h2>
-		<form action="#" method="POST">
-			<input type="text" name="name" placeholder="Nome..." />
-			<input type="date" name="date" placeholder="Dia..." />
-			<select name="category">
-				<option value="">(Nenhuma)</option>
-				{% for cat in categories %}
-					{% set isSelected = "selected" if cat == categories[0] %}
-					<option value={{ cat.id }} {{ isSelected }}> {{ cat.name }}</option>
-				{% endfor %}
-			</select>
-			<select name="paymentMethod">
-				<option value="">(Nenhum)</option>
-				{% for pm in paymentMethods %}
-					{% set isSelected = "selected" if pm == paymentMethods[0] %}
-					<option value={{ pm.id }} {{ isSelected }}> {{ pm.name }}</option>
-				{% endfor %}
-			</select>
-			<select name="account">
-				<option value="">(Nenhuma)</option>
-				{% for acc in accounts %}
-					{% set isSelected = "selected" if acc == accounts[0] %}
-					<option value={{ acc.id }} {{ isSelected }}> {{ acc.name }}</option>
-				{% endfor %}
-			</select>
-			<button type="submit">Confirmar</button>
-			<input type="hidden" name="method" value="add" />
-		</form>
+			<h2>Adicionar novo gasto</h2>
+			<form class="NewForm" action="#" method="POST">
+				<input type="text" name="name" placeholder="Nome..." />
+				<input type="number" name="value" placeholder="Valor..." min="0" step="0.01" />
+				<input type="date" name="date" placeholder="Dia..." />
+				<select name="category">
+					<option value="">(Nenhuma)</option>
+					{% for cat in categories %}
+						{% set isSelected = "selected" if cat == categories[0] %}
+						<option value={{ cat.id }} {{ isSelected }}> {{ cat.name }}</option>
+					{% endfor %}
+				</select>
+				<select name="paymentMethod">
+					<option value="">(Nenhum)</option>
+					{% for pm in paymentMethods %}
+						{% set isSelected = "selected" if pm == paymentMethods[0] %}
+						<option value={{ pm.id }} {{ isSelected }}> {{ pm.name }}</option>
+					{% endfor %}
+				</select>
+				<select name="account">
+					<option value="">(Nenhuma)</option>
+					{% for acc in accounts %}
+						{% set isSelected = "selected" if acc == accounts[0] %}
+						<option value={{ acc.id }} {{ isSelected }}> {{ acc.name }}</option>
+					{% endfor %}
+				</select>
+				<button type="submit">Confirmar</button>
+				<input type="hidden" name="method" value="add" />
+			</form>
+		</div>
 	</div>
 {% endmacro %}
 
@@ -71,6 +72,8 @@
 		<td>{{ item.id }}</td>
 		<td controller="EditableCell" data-type="text" data-field="name"
 			data-value="{{ item.name }}">{{ item.name }}</td>
+		<td controller="EditableCell" data-type="number" data-field="value"
+			data-value="{{ item.value }}">{{ item.value.toFixed(2) }}</td>
 		<td controller="EditableCell" data-type="date" data-field="date"
 			data-value="{{ item.date }}">{{ item.date or '-' }}</td>
 		<td controller="EditableCell" data-type="select" data-field="category"

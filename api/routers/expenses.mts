@@ -10,20 +10,20 @@ export default function getRouter() {
 			Models.Expense.remove(req.body.id)
 			break;
 		case 'add':
-			const {name, date, category, paymentMethod, account} = req.body;
+			const {name, value, date, category, paymentMethod, account} = req.body;
 			if (!name || !date) {
 				res.status(400).end();
 				return;
 			}
 
-			Models.Expense.add(name, new Date(date), category, paymentMethod, account);
+			Models.Expense.add({name, value, date: new Date(date), category, paymentMethod, account});
 			break;
 		}
 
 		res.redirect('/expenses');
 	}).patch('/', (req, res) => {
-		const {id, name, date, category, paymentMethod, account} = req.body;
-		Models.Expense.patch(id, name, date, category, paymentMethod, account);
+		const {id, name, value, date, category, paymentMethod, account} = req.body;
+		Models.Expense.patch(id, {name, value, date, category, paymentMethod, account});
 		res.status(200).end();
 	})
 	.get('/', (req, res) => {

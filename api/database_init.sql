@@ -20,6 +20,7 @@ CREATE TABLE PaymentMethod (
 CREATE TABLE Expense (
 	id INTEGER PRIMARY KEY,
 	name TEXT NOT NULL,
+	value REAL NOT NULL,
 	date DATE,
 	category INTEGER,
 	paymentMethod INTEGER,

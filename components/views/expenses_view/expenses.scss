@@ -1,7 +1,9 @@
 .ExpensesPage {
-	.ExpensesContainer {
-		display: inline-block;
-		min-width: 30rem;
+	display: flex;
+	justify-content: center;
+
+	.Content {
+		flex-basis: 50rem;
 	}
 
 	table {
@@ -27,5 +29,15 @@
 		.RightOption {
 			float: right;
 		}
+	}
+
+	.NewForm {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: 0.25rem;
+	}
+
+	.NewForm button[type="submit"] {
+		grid-column: 3;
 	}
 }

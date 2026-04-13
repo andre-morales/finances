@@ -1,21 +1,31 @@
 import { db, updateSet } from '../database.mts';
 
-export function add(name: string, day: Date, category?: number, paymentMethod?: number, account?: number) {
+interface Fields {
+	name: string;
+	value: number;
+	date: Date;
+	category?: number;
+	paymentMethod?: number;
+	account?: number;
+}
+
+export function add({name, value, date, category, paymentMethod, account}: Fields) {
 	db.prepare(
-		"INSERT INTO Expense (name, date, category, paymentMethod, account) VALUES (?, date(?), ?, ?, ?)"
+		"INSERT INTO Expense (name, value, date, category, paymentMethod, account) VALUES (?, ?, date(?), ?, ?, ?)"
 	).run(
 		name,
-		day.toISOString(),
+		value,
+		date.toISOString(),
 		category ? category : null,
 		paymentMethod ? paymentMethod : null,
 		account ? account : null
 	);
 }
 
-export function patch(id: string, name: string, date: string, category: string, paymentMethod: string, account: string) {
+export function patch(id: string, fields: Fields) {
 	if (!id) throw new Error("Id is invalid.");
 
-	const set = updateSet({	name, date, category, paymentMethod, account });
+	const set = updateSet(fields);
 	if (!set) return;
 
 	db.prepare(
@@ -32,6 +42,7 @@ export function listAll() {
 		SELECT
 			Expense.id,
 			Expense.name,
+			Expense.value,
 			Expense.date,
 			Category.id AS categoryId,
 			Category.name AS categoryName,
