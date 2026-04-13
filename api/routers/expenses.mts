@@ -27,7 +27,9 @@ export default function getRouter() {
 		res.status(200).end();
 	})
 	.get('/', (req, res) => {
-		renderView(req, res, 'components/views/expenses_view/expenses');
+		const expenses = Models.Expense.listAll();
+		const groups = Object.groupBy(expenses, ex => ex.month as string);
+		renderView(req, res, 'components/views/expenses_view/expenses', { groups });
 	});
 	return router;
 }

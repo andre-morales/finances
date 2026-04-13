@@ -49,10 +49,12 @@ export function listAll() {
 			Account.id AS accountId,
 			Account.name AS accountName,
 			PaymentMethod.id AS paymentMethodId,
-			PaymentMethod.name AS paymentMethodName
+			PaymentMethod.name AS paymentMethodName,
+			strftime('%Y-%m', date) AS month
 		FROM Expense 
 		LEFT JOIN Account ON account = Account.id
 		LEFT JOIN Category ON category = Category.id
 		LEFT JOIN PaymentMethod ON paymentMethod = PaymentMethod.id
+		ORDER BY date DESC
 	`).all();
 }

@@ -1,6 +1,5 @@
 {% import "../../context_menu/context_menu.njk" as ContextMenu %}
 
-{% set expenses = Models.Expense.listAll() %}
 {% set paymentMethods = Models.PaymentMethod.listAll() %}
 {% set categories = Models.Category.listAll() %}
 {% set accounts = Models.Account.listAll() %}
@@ -10,30 +9,6 @@
 	<div controller="ExpensesPage" class="ExpensesPage" controller-data='{{ data | dump }}'>
 		<div class="Content">
 			<h1>Gastos</h1>
-			<table>
-				<thead>
-					<tr>
-						<th>ID</th>
-						<th>Nome</th>
-						<th>Valor</th>
-						<th>Dia</th>
-						<th>Categoria</th>
-						<th>Meio de Pgto.</th>
-						<th>Conta</th>
-						<th></th>
-					</tr>
-				</thead>
-				<tbody>
-					{% for item in expenses %}
-						{{ expense(item) }}
-					{% endfor %}
-				</tbody>
-			</table>
-			<div class="TableOptions">
-				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
-				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
-			</div>
-
 			<h2>Adicionar novo gasto</h2>
 			<form class="NewForm" action="#" method="POST">
 				<input type="text" name="name" placeholder="Nome..." />
@@ -63,6 +38,38 @@
 				<button type="submit">Confirmar</button>
 				<input type="hidden" name="method" value="add" />
 			</form>
+
+			<h2>Gastos</h2>
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Nome</th>
+						<th>Valor</th>
+						<th>Dia</th>
+						<th>Categoria</th>
+						<th>Meio de Pgto.</th>
+						<th>Conta</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for month, expenses in groups %}
+						<tr class="MonthHeader">
+							{% set year = month.split('-')[0] %}
+							{% set monthName = month.split('-')[1] | month %}
+							<td colspan="100%">{{ year }} - {{ monthName }} </td>
+						</tr>
+						{% for item in expenses %}
+							{{ expense(item) }}
+						{% endfor %}		
+					{% endfor %}
+				</tbody>
+			</table>
+			<div class="TableOptions">
+				<a controller="Link" class="Disabled" fires-action="discardEdits">Descartar</a>
+				<a controller="Link" class="RightOption Disabled" fires-action="saveEdits">Salvar</a>
+			</div>
 		</div>
 	</div>
 {% endmacro %}

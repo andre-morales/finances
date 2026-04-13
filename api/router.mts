@@ -20,6 +20,6 @@ export function getRouter(): Express.Router {
 	return router;
 }
 
-export function renderView(req: Express.Request, res: Express.Response, view: string) {
-	res.render('views/body', { Models, view });
+export function renderView(req: Express.Request, res: Express.Response, view: string, properties?: object) {
+	res.render('views/body', { Models, view, ...properties });
 }

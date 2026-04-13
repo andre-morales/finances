@@ -3,6 +3,11 @@ import {getRouter as mainRouter} from './router.mts';
 import * as Database from './database.mts';
 import Nunjucks from 'nunjucks';
 
+const MONTHS = [
+	'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+	'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+];
+
 let app: Express.Application;
 
 async function main() {
@@ -20,6 +25,7 @@ function initExpress() {
 		noCache: true,
 	});
 	env.addFilter('json', (text) => JSON.parse(text));
+	env.addFilter('month', (month) => MONTHS[month - 1])
 
 	app.use(Express.urlencoded());
 	app.use(Express.json());

@@ -6,6 +6,10 @@
 		flex-basis: 50rem;
 	}
 
+	h1 {
+		border-bottom: solid 1px rgb(60, 62, 54);
+	}
+
 	table {
 		width: 100%;
 
@@ -20,7 +24,13 @@
 		input {
 			width: 100%;
 		}
-	}	
+	}
+
+	.MonthHeader td {
+		padding: 0.5rem 1rem;
+		font-weight: bold;		
+		background-color: rgb(60, 62, 54);
+	}
 
 	.TableOptions {
 		width: 100%;
