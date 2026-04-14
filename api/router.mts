@@ -5,6 +5,7 @@ import Categories from './routers/categories.mts';
 import Expenses from './routers/expenses.mts';
 import PaymentMethods from './routers/payment_methods.mts';
 import Components from './routers/components.mts';
+import Scripts from './routers/scripts.mts';
 
 export function getRouter(): Express.Router {
 	const router = Express.Router();
@@ -17,6 +18,7 @@ export function getRouter(): Express.Router {
 	router.use('/expenses', Expenses());
 	router.use('/payment_methods', PaymentMethods());
 	router.use('/components', Components());
+	router.use('/scripts', Scripts());
 	return router;
 }
 

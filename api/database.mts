@@ -16,6 +16,10 @@ export async function init() {
 	}
 }
 
+export function openReadonly() {
+	return new Sql.DatabaseSync(DB_PATH, { readOnly: true });
+}
+
 async function initializeDb() {
 	const dbInitCode = await FS.readFile('api/database_init.sql').then(data => data.toString());
 	db.exec(dbInitCode);

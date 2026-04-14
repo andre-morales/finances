@@ -1,0 +1,77 @@
+{% import "../../context_menu/context_menu.njk" as ContextMenu %}
+
+{% set scripts = Models.Script.listAll() %}
+
+{% macro main() %}
+	<div controller="ScriptsPage" class="ScriptsPage">
+		<div class="PageContent">
+			<h1>Scripts</h1>
+			<table class="ScriptsTable">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Nome</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for sc in scripts %}
+						{{ script(sc) }}
+					{% endfor %}
+				</tbody>
+			</table>
+
+			<div class="ScriptEditor SelectedScriptSection">
+				<form action="#" method="POST">
+					<input type="hidden" name="method" value="patch" />
+					<input type="hidden" name="id" />
+					<textarea name="content"></textarea>
+
+					<div class="NewScriptOptions">
+						<input type="text" name="name" placeholder="Nome do script..." />
+						<button type="submit">Salvar</button>
+						<button type="button" class="ExecuteButton">Executar</button>
+					</div>
+				</form>
+
+				<div class="ScriptResults"></div>
+			</div>
+
+			<h1>Novo Script</h1>
+			<div class="ScriptEditor">
+				<form action="#" method="POST">
+					<input type="hidden" name="method" value="add" />
+					<textarea name="content"></textarea>
+
+					<div class="NewScriptOptions">
+						<input type="text" name="name" placeholder="Nome do script..." />
+						<button type="submit">Salvar</button>
+						<button type="button" class="ExecuteButton">Executar</button>
+					</div>
+				</form>
+
+				<div class="ScriptResults"></div>
+			</div>
+		</div>
+	</div>
+{% endmacro %}
+
+{% macro script(item) %}
+	<tr data-item='{{ item | dump | escape }}'>
+		<td>{{ item.id }}</td>
+		<td>{{ item.name }} </td>
+		<td>
+			{% call ContextMenu.contextMenu() %}
+				<li class="ContextMenuActionItem">
+					<form action="#" method="POST">
+						<button type="submit">Remover</button>
+						<input type="hidden" name="method" value="delete" />
+						<input type="hidden" name="id" value="{{ item.id }}" />
+					</form>
+				</li>
+			{% endcall %}
+		</td>
+	</tr>
+{% endmacro %}
+
+{{ main() }}

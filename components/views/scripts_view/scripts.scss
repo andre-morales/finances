@@ -1,0 +1,50 @@
+.ScriptsPage {
+	display: flex;
+	justify-content: center;
+
+	table {
+		width: 100%;
+	}
+
+	.PageContent {
+		flex-basis: 50rem;
+	}
+
+	textarea {
+		width: 100%;
+	}
+
+	.NewScriptOptions {
+		display: flex;
+		margin-top: 0.25rem;
+		gap: 0.25rem;
+
+		input {
+			flex-grow: 1;
+		}
+	}
+
+	.ScriptsTable {
+		td:nth-child(2) {
+			width: 100%;
+		}
+
+		tbody tr:hover td {
+			background: rgb(63, 63, 54);
+		}
+	}
+
+	.ScriptResults {
+		margin-top: 1rem;
+	}
+
+	.SelectedScriptSection {
+		margin-top: 1rem;
+
+		form { display: none; }
+		&.Active form { display: block; }
+		&:not(.Active)::before {
+			content: "Selecione um script para executar. Ou crie um novo.";
+		}
+	}
+}
